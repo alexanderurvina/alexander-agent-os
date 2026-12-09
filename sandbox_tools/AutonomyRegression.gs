@@ -14,8 +14,8 @@ function runSandboxAutonomyRegression() {
   check(props.getProperty('OS_ORQUESTACION_ID') === orchId &&
         props.getProperty('INBOX_CLAUDE_ID') === inboxId &&
         props.getProperty('SYSTEM_PAUSED') === 'FALSE', 'Unexpected sandbox configuration.');
-  check(OS_SECURITY.getAllowlist('ALLOWED_TARGET_IDS')[targetId] &&
-        !OS_SECURITY.getAllowlist('ALLOWED_TARGET_IDS')[deniedId], 'Unexpected target allowlist.');
+  check(JSON.parse(props.getProperty('ALLOWED_TARGET_IDS')).indexOf(targetId) !== -1 &&
+        JSON.parse(props.getProperty('ALLOWED_TARGET_IDS')).indexOf(deniedId) === -1, 'Unexpected target allowlist.');
   check(verifyAuditLogChain().ok, 'Audit integrity failed before regression.');
   var ss = SpreadsheetApp.openById(orchId);
   var queue = ss.getSheetByName('COLA_ESCRITURA');
