@@ -3,19 +3,38 @@
 ## Estado vigente
 
 - **Fecha:** 9 de diciembre de 2026, Ciudad de México.
-- **Objetivo actual:** verificar el relevo autónomo AAOS-GPT-02 en sandbox.
-- **Revisión Git:** 30a6e09, temporizador AAOS-GPT-02 probado localmente; base de proveedores 6061c9c. Graphify integrado en d9367d9.
-- **Revisión desplegada:** Apps Script d149862 más Gpt02Window.gs de 30a6e09 en un archivo separado, cotejado tras recargar. Inventario inicial de cero activadores.
+- **Objetivo actual:** preparar el piloto profesional de lectura A01 Chief of Staff y A02 Career Agent. Ensayo autónomo AAOS-GPT-02 cerrado con PASS.
+- **Revisión Git:** 3a6b85a, protocolo del piloto A01/A02; temporizador AAOS-GPT-02 en 30a6e09; base de proveedores 6061c9c. Graphify integrado en d9367d9.
+- **Revisión desplegada:** Apps Script d149862 más Gpt02Window.gs de 30a6e09 en un archivo separado, cotejado tras recargar. Cero activadores confirmados al cierre. Código.gs conserva el respaldo estable.
 - **Graphify:** 0.9.129 local, consultable, complementario.
 - **Memoria:** AAOS-TECH-SNAPSHOT 2026-12-09.1, con originales en la carpeta privada 1Q04AANctpCQ4VdFU_BnCYDyTn1dVx4-m. Representación nativa 15Fpm92cnALpJyWq-PyzG0GwMBn6huzvr5HCqjEY16Xk; MEM-10 privado separado y sin alterar el manifiesto.
 - **Projects:** ChatGPT Alexander OS — Dirección y Creación y Claude Alexander OS — Operaciones, privados, creados e instrucciones cotejadas. ChatGPT tiene referencia de texto; Claude tiene el Doc compatible vinculado. Los dos leyeron originales mediante sus conectores de chat.
 - **Proveedores:** ChatGPT Projects por Composio, lectura y escritura sandbox demostradas; complemento nativo desconectado. Claude Projects con recuperación y test CHIEF-01 aprobados; integración autónoma AAOS-CLAUDE-02 previamente aprobada. Gemini/Antigravity con protocolo preparado; Gemini Apps pendiente de conectar aplicaciones, CLI/IDE sin ensayo.
-- **Última tarea completada:** entrega de evidencia AAOS-GPT-01 y briefing de lectura CHIEF-01.
-- **Pruebas aprobadas:** PROJECT-GPT, PROJECT-CLAUDE, MEM-01 a MEM-10 dentro de sus alcances, GRAPHIFY, AAOS-GPT-01, CHIEF-01 de lectura, controles de producción observados y 24 pruebas locales. MEM-11 parcial.
-- **Bloqueos activos:** AAOS-GPT-02 en curso y PENDING. ChatGPT registró la tarea y Claude tiene una única ejecución activa a las 17:14 de Ciudad de México. Pendiente observar el ciclo y verificar el retiro. Work y Tasks no verificados como canales de escritura. Producción requiere autorización aparte.
-- **Siguiente acción exacta:** observar la única ejecución de Claude y comprobar el resultado en buzón, cola, bitácora, destino y tarea. Recuperar el recibo desde ChatGPT y verificar el retiro de ambos horarios.
+- **Última tarea completada:** AAOS-GPT-02, relevo ChatGPT → Claude → Apps Script y recuperación por ChatGPT, PASS.
+- **Pruebas aprobadas:** PROJECT-GPT, PROJECT-CLAUDE, MEM-01 a MEM-10 dentro de sus alcances, GRAPHIFY, AAOS-GPT-01, CHIEF-01 de lectura, AAOS-GPT-02. En este corte pasaron 20 pruebas Node y 7 Python. MEM-11 sigue parcial.
+- **Bloqueos activos:** Sin bloqueos del ensayo. Work y Tasks siguen fuera del alcance verificado como canales de escritura. El piloto profesional requiere autorización agrupada antes de operar con datos reales.
+- **Siguiente acción exacta:** aprobar las fuentes, los accesos de lectura y el destino privado del briefing del piloto en docs/projects/PILOTO_A01_A02.md. Arquitectura congelada tras PASS; sin producción ni programación activa del ensayo.
 
 ## Historial
+
+### AAOS-GPT-02 · dictamen PASS
+
+| Hito | Evidencia del 9 de diciembre de 2026, Ciudad de México |
+| --- | --- |
+| Delegación original | ChatGPT Project escribió COLA_TAREAS!A5:L5 a las 17:03:57 con Composio log_RgIwVaCOqI_p, relectura log_xIogFEMno99Z. Responsable Claude, PENDING y QA NOT_REQUIRED para esta prueba sintética. |
+| Consumo programado | Claude ejecutó una sola vez a las 17:14, trig_011ZtvTJMjqsPZA1fwwLE2Q9, sesión cse_01Q4DTq3FomeU8K7oQACkTJk. El conector de Sheets leyó la cola y escribió Solicitudes!A5:I5 como NEW; Codex observó NEW por lectura independiente. |
+| Ingestión | runSandboxGpt02Tick comenzó a las 17:16:14 como Basada en el tiempo. COLA_ESCRITURA!A10:S10 se creó a las 17:16:21.068 con CH_CLAUDE e idempotencia aaos-gpt-02. CH_CLAUDE identifica el buzón de procedencia. Solicitudes!A5:I5 pasó a INGESTED. |
+| Ejecución y auditoría | Una operación COMPLETED, un intento, ejecutada a las 17:17:00.099. REGISTRO_EJECUCIONES!A10:M10, EX-60c6bad1, GAS_TRIGGER, SUCCESS/VERIFIED a las 17:17:00.154, error vacío. PREV_HASH coincide con ENTRY_HASH del asiento anterior. |
+| Efecto y cierre | Una fila en SANDBOX_VACANTES, Hoja 1!A7:B7, y una única tarea DONE en COLA_TAREAS!A5:L5. RESULT cita EX-60c6bad1. Dos comprobaciones finales por ID y clave, sin duplicados en buzones, cola, auditoría ni destino. |
+| Recuperación por proveedor | ChatGPT releyó estado, operación, bitácora y efecto mediante Composio log_01iZjKHGwNIT y devolvió el recibo EX-60c6bad1. |
+| Retiro | Apps Script mostró cero activadores tras el cierre. Claude mostró Completado y exactamente una ejecución en el historial del horario de una vez. |
+| Producción | 14 carpetas y 37 elementos de TRANSICIÓN PROFESIONAL cotejados por ID y modifiedTime. Sin altas, bajas ni cambios observados ni escrituras de este ensayo en recursos productivos. |
+
+Se verificaron en vivo la configuración de pausa, el único destino permitido, la ausencia de conflictos y los inventarios de activadores. La prueba negativa de pausa, el bloqueo concurrente, la idempotencia y el rechazo de un destino diferente se verificaron en la regresión local. 20 pruebas Node y 7 Python pasaron. El dispatcher se ejecutó por tiempo; las interacciones de Codex después del inicio fueron observación y recuperación del recibo. No hubo transferencia manual durante el relevo.
+
+[ChatGPT, delegación y recibo](https://chatgpt.com/g/g-p-6b19d389523081919437da7291ad512f-alexander-os-direccion-y-creacion/c/6b19de43-42a0-83e8-9957-921e3a640092) · [Ejecución programada de Claude](https://claude.ai/cowork/cse_01Q4DTq3FomeU8K7oQACkTJk) · [Horario único de Claude](https://claude.ai/scheduled-task/trig_011ZtvTJMjqsPZA1fwwLE2Q9) · [Ejecuciones de Apps Script](https://script.google.com/u/2/home/projects/1oWTSXT3N1zRGDQl4FUymJGunYVtM-a_B692FcL3WhEHuxO0NSL5e5zCi/executions)
+
+El piloto A01/A02 queda preparado en docs/projects/PILOTO_A01_A02.md. Para iniciarlo se requiere aprobar en bloque el alcance de lectura, las identidades y conectores, la ejecución supervisada y el destino privado del briefing. Cualquier escritura, programación productiva, postulación, contacto o ampliación de permisos requiere autorización posterior específica.
 
 ### AAOS-GPT-02 · ensayo armado
 
