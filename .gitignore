@@ -1,0 +1,23 @@
+# Secrets and tokens
+.env
+*.pem
+*.key
+*credentials*
+*secret*
+token.json
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+
+# Node / clasp local auth
+.clasprc.json
+node_modules/
+
+# OS / Editors
+.DS_Store
+Thumbs.db
+*.log
