@@ -3,19 +3,31 @@
 ## Estado vigente
 
 - **Fecha:** 9 de diciembre de 2026, Ciudad de México.
-- **Objetivo actual:** preparar y verificar AAOS-GPT-02 antes de activar Chief of Staff y Career Agent en fases.
-- **Revisión Git:** 6061c9c, configuración de proveedores y relevo. Graphify integrado en d9367d9.
-- **Revisión desplegada:** Apps Script d149862. Sistema de sandbox con INBOX_CHATGPT_ID verificado, destino de pruebas autorizado y cero activadores.
+- **Objetivo actual:** verificar el relevo autónomo AAOS-GPT-02 en sandbox.
+- **Revisión Git:** 30a6e09, temporizador AAOS-GPT-02 probado localmente; base de proveedores 6061c9c. Graphify integrado en d9367d9.
+- **Revisión desplegada:** Apps Script d149862 más Gpt02Window.gs de 30a6e09 en un archivo separado, cotejado tras recargar. Inventario inicial de cero activadores.
 - **Graphify:** 0.9.129 local, consultable, complementario.
 - **Memoria:** AAOS-TECH-SNAPSHOT 2026-12-09.1, con originales en la carpeta privada 1Q04AANctpCQ4VdFU_BnCYDyTn1dVx4-m. Representación nativa 15Fpm92cnALpJyWq-PyzG0GwMBn6huzvr5HCqjEY16Xk; MEM-10 privado separado y sin alterar el manifiesto.
 - **Projects:** ChatGPT Alexander OS — Dirección y Creación y Claude Alexander OS — Operaciones, privados, creados e instrucciones cotejadas. ChatGPT tiene referencia de texto; Claude tiene el Doc compatible vinculado. Los dos leyeron originales mediante sus conectores de chat.
 - **Proveedores:** ChatGPT Projects por Composio, lectura y escritura sandbox demostradas; complemento nativo desconectado. Claude Projects con recuperación y test CHIEF-01 aprobados; integración autónoma AAOS-CLAUDE-02 previamente aprobada. Gemini/Antigravity con protocolo preparado; Gemini Apps pendiente de conectar aplicaciones, CLI/IDE sin ensayo.
 - **Última tarea completada:** entrega de evidencia AAOS-GPT-01 y briefing de lectura CHIEF-01.
 - **Pruebas aprobadas:** PROJECT-GPT, PROJECT-CLAUDE, MEM-01 a MEM-10 dentro de sus alcances, GRAPHIFY, AAOS-GPT-01, CHIEF-01 de lectura, controles de producción observados y 24 pruebas locales. MEM-11 parcial.
-- **Bloqueos activos:** AAOS-GPT-02 preparado sin ejecutar; queda probar el temporizador específico y la ejecución única de Claude en la misma ventana. Work y Tasks no verificados como canales de escritura. Producción requiere autorización aparte.
-- **Siguiente acción exacta:** preparar un disparador temporal acotado para AAOS-GPT-02 en sandbox, verificar inventario de activadores y ejecución única de Claude; luego probar entrega y cierre sin intermediación según docs/projects/CHIEF_OF_STAFF_Y_RELEVO.md.
+- **Bloqueos activos:** AAOS-GPT-02 en curso y PENDING. ChatGPT registró la tarea y Claude tiene una única ejecución activa a las 17:14 de Ciudad de México. Pendiente observar el ciclo y verificar el retiro. Work y Tasks no verificados como canales de escritura. Producción requiere autorización aparte.
+- **Siguiente acción exacta:** observar la única ejecución de Claude y comprobar el resultado en buzón, cola, bitácora, destino y tarea. Recuperar el recibo desde ChatGPT y verificar el retiro de ambos horarios.
 
 ## Historial
+
+### AAOS-GPT-02 · ensayo armado
+
+ChatGPT Project escribió COLA_TAREAS!A5:L5 por Composio a las 17:03:57, bitácora log_RgIwVaCOqI_p. Relectura log_xIogFEMno99Z. Composio de Codex comprobó PENDING y buzón sin solicitud AAOS-GPT-02. Apps Script registró SANDBOX_GPT02_ARMED 4143800268766576640: inicio 17:04:52.553, expira 17:49:52.553 de Ciudad de México. El inventario mostró un único runSandboxGpt02Tick. Claude mostró trig_011ZtvTJMjqsPZA1fwwLE2Q9 activo, Una vez, a las 17:14, sin ejecuciones previas. El prompt exige validar y escribir únicamente en el buzón dentro de la ventana y sin reintentar contra una escritura incierta.
+
+### AAOS-GPT-02 · despliegue de sandbox
+
+Los dos buzones, las colas, la bitácora y el destino carecían de AAOS-GPT-02 antes de intervenir. COLA_TAREAS y BUZON_CLAUDE tenían libre la fila 5. Apps Script mostró SYSTEM_PAUSED=FALSE, la lista de destinos con solo SANDBOX_VACANTES y cero activadores. Se guardó Gpt02Window.gs separado de Código.gs y se cotejó el contenido tras recargar. ChatGPT inició el registro mediante Composio. Producción quedó fuera del alcance de las escrituras.
+
+### AAOS-GPT-02 · preparación local
+
+El temporizador específico quedó versionado en 30a6e09. Pasaron 20 pruebas Node y 7 Python, incluidas las de pausa, destino autorizado, disparador único, retiro por vencimiento y cierre. Base estable d149862 conservada en Git.
 
 - **Objetivo actual:** ensayo AAOS-CLAUDE-02 cerrado con PASS. Preparar controles del piloto productivo Career Agent a partir del radar existente, sujeto a autorización separada.
 - **Arquitectura:** v3.0. Drive conserva los recursos y la memoria institucional; Sheets conserva el estado operativo; Apps Script ejecuta el núcleo determinista.
