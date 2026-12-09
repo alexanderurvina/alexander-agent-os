@@ -290,6 +290,7 @@ function ingestInboxIfConfigured(props, orchSs, propKey, channelName) {
   for (var i = 1; i < inData.length; i++) {
     var st = String(inData[i][8] || '').trim();
     if (st !== 'NEW' && st !== '') continue;
+    if (inData[i].every(function (cell) { return cell === ''; })) continue;
     var reqId = String(inData[i][0] || '').trim();
     var key = String(inData[i][6] || '').trim();
     if (!/^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$/.test(reqId) ||

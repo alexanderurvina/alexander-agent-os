@@ -126,3 +126,11 @@ test('an unresolved earlier operation fences a pending row with the same key', (
   f.ctx.runDispatcherCycle();
   assert.equal(f.queue.rows[2][13], 'PENDING');
 });
+
+test('a reserved blank inbox row remains blank when a later row is processed', () => {
+  const f = fixture();
+  f.inbox.rows.splice(1, 0, Array(9).fill(''));
+  f.ingest();
+  assert.equal(f.inbox.rows[1][8], '');
+  assert.equal(f.inbox.rows[2][8], 'INGESTED');
+});
