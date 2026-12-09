@@ -1,0 +1,219 @@
+# CHECKPOINT_IMPLEMENTACION
+
+## Estado vigente
+
+- **Fecha:** 9 de diciembre de 2026, Ciudad de México.
+- **Objetivo actual:** preparar y verificar AAOS-GPT-02 antes de activar Chief of Staff y Career Agent en fases.
+- **Revisión Git:** 6061c9c, configuración de proveedores y relevo. Graphify integrado en d9367d9.
+- **Revisión desplegada:** Apps Script d149862. Sistema de sandbox con INBOX_CHATGPT_ID verificado, destino de pruebas autorizado y cero activadores.
+- **Graphify:** 0.9.129 local, consultable, complementario.
+- **Memoria:** AAOS-TECH-SNAPSHOT 2026-12-09.1, con originales en la carpeta privada 1Q04AANctpCQ4VdFU_BnCYDyTn1dVx4-m. Representación nativa 15Fpm92cnALpJyWq-PyzG0GwMBn6huzvr5HCqjEY16Xk; MEM-10 privado separado y sin alterar el manifiesto.
+- **Projects:** ChatGPT Alexander OS — Dirección y Creación y Claude Alexander OS — Operaciones, privados, creados e instrucciones cotejadas. ChatGPT tiene referencia de texto; Claude tiene el Doc compatible vinculado. Los dos leyeron originales mediante sus conectores de chat.
+- **Proveedores:** ChatGPT Projects por Composio, lectura y escritura sandbox demostradas; complemento nativo desconectado. Claude Projects con recuperación y test CHIEF-01 aprobados; integración autónoma AAOS-CLAUDE-02 previamente aprobada. Gemini/Antigravity con protocolo preparado; Gemini Apps pendiente de conectar aplicaciones, CLI/IDE sin ensayo.
+- **Última tarea completada:** entrega de evidencia AAOS-GPT-01 y briefing de lectura CHIEF-01.
+- **Pruebas aprobadas:** PROJECT-GPT, PROJECT-CLAUDE, MEM-01 a MEM-10 dentro de sus alcances, GRAPHIFY, AAOS-GPT-01, CHIEF-01 de lectura, controles de producción observados y 24 pruebas locales. MEM-11 parcial.
+- **Bloqueos activos:** AAOS-GPT-02 preparado sin ejecutar; queda probar el temporizador específico y la ejecución única de Claude en la misma ventana. Work y Tasks no verificados como canales de escritura. Producción requiere autorización aparte.
+- **Siguiente acción exacta:** preparar un disparador temporal acotado para AAOS-GPT-02 en sandbox, verificar inventario de activadores y ejecución única de Claude; luego probar entrega y cierre sin intermediación según docs/projects/CHIEF_OF_STAFF_Y_RELEVO.md.
+
+## Historial
+
+- **Objetivo actual:** ensayo AAOS-CLAUDE-02 cerrado con PASS. Preparar controles del piloto productivo Career Agent a partir del radar existente, sujeto a autorización separada.
+- **Arquitectura:** v3.0. Drive conserva los recursos y la memoria institucional; Sheets conserva el estado operativo; Apps Script ejecuta el núcleo determinista.
+- **Agente responsable:** Codex.
+- **Última actualización:** 9 de diciembre de 2026, Ciudad de México.
+- **Última tarea completada:** instalación local de Graphify 0.9.129, evaluación de consultas, actualización incremental y reconstrucción.
+- **Tarea en ejecución:** ninguna. La siguiente etapa es preparar y validar la infraestructura de prueba antes de ejecutar el dispatcher.
+- **Workspace:** C:/Users/there/.gemini/antigravity/scratch/alexander-agent-os.
+- **Archivos modificados:** apps_script/Code.gs, tests/dispatcher_preflight.test.js y este checkpoint. El commit inicial incluye los archivos fuente y documentación preexistentes; no se publicó.
+- **Operaciones externas:** lectura de metadatos de Drive y Sheets por Composio y consulta del panel de Apps Script en Edge. Cero escrituras externas.
+- **Pruebas:** 7/7 Python, 5/5 Node, 6/6 archivos .gs con sintaxis válida. Dependencias Google simuladas en Node. Revisión delegada Codex → A05 completada; integración entre proveedores y ejecución real pendientes.
+
+## Evidencia del corte
+
+La conversación de Antigravity se recuperó parcialmente mediante mensajes de tareas y artefactos. El último paso registrado fue task-165 a las 10:32:54, hora de Ciudad de México. Drive devolvió HTTP 403 RATE_LIMIT_EXCEEDED al intentar mover cuatro IDs al sandbox y renombrar el documento. Antes, task-153 registró un bloqueo de permiso para mover la hoja y agregar COLA_TAREAS. El artefacto especificacion_tecnica_v3.md está en brain/c9d639c7-a2e2-44c6-b5af-34050b05636b.
+
+| Componente | Estado | Evidencia |
+| --- | --- | --- |
+| Código, esquema y manuales | Implementado y verificado localmente | Git 6c109df; 12 pruebas locales y sintaxis de 6 módulos. |
+| Sandbox | Parcialmente implementado | ID 1ixyAS2gPahX8T0bhmsh7RXymZ7FkHG89; existen IN, OUT, BACKUPS y BUZONES. BUZONES devolvió cero hijos visibles. |
+| Recursos de prueba | Parcialmente implementado | Los cuatro existen en la raíz y están activos. Las tres hojas solo muestran Hoja 1. |
+| Movimiento y cambio de nombre | Fallido | Los cuatro IDs siguen en la raíz y el documento sigue como Untitled. |
+| Colas y bitácora | No iniciado en la hoja | No existen COLA_ESCRITURA, COLA_TAREAS ni REGISTRO_EJECUCIONES en SANDBOX_OS_ORQUESTACION. |
+| Apps Script y disparadores | Estado desconocido | Búsqueda en Drive sin proyectos visibles; Apps Script mostró No projects en la sesión de navegador, cuya cuenta no quedó corroborada. Conector de Apps Script sin conexión activa. |
+| TRANSICIÓN PROFESIONAL | Implementado previamente, inspección parcial | ID 1Cd464hmwu1mdXSyj7QiG2sopwJwE_Bi9; sus cinco carpetas directas son anteriores a la ejecución. Sin cambios hechos por Codex. No se auditó todo el historial de los descendientes. |
+| 05_SISTEMA | Estado desconocido | Sin coincidencia visible por nombre exacto. |
+| Prueba operativa entre proveedores | Pendiente | La revisión A05 se completó dentro de Codex. Falta el recorrido por un buzón real. |
+
+## IDs que deben reutilizarse
+
+| Recurso | ID |
+| --- | --- |
+| SANDBOX_OS_ORQUESTACION | 1vOjfTPblpuYQ55PseuQ_n1Qusq03EHvno_1XUOmtn1M |
+| SANDBOX_OS_CONTROL_VISTA | 1pNCJd_IzpKqVSMLwQxfsmb4ugiRznhczO_PuHlSXUIU |
+| SANDBOX_VACANTES | 18UEYcEDoJOtEQ69MgzHIJeTys4G9zMZvP4Ey3e_cYPM |
+| Untitled, identificado como futuro SANDBOX_DOC | 1yzcrc2G4k-dt-TfHFjmq3KexZVlDPjRKvcO6EqzMGLw |
+
+## Próximo relevo
+
+- **Bloqueo:** ninguno para cerrar el ensayo. La integración productiva requiere alcance, permisos y autorización específicos.
+- **Siguiente acción exacta:** acordar la función de Radar de Empleo · Postulaciones y SEGUIMIENTO_VACANTES y autorizar un piloto de lectura con destinos, exclusiones, QA y criterios de rollback explícitos.
+- **Cambios pendientes:** reubicar por ID los cuatro recursos existentes, renombrar Untitled, inicializar las pestañas con el orden de columnas de Code.gs y verificar un buzón con un proveedor disponible. Cargar 6c109df en el proyecto sandbox únicamente. Ejecutar un ciclo manual con solicitud ficticia, verificar estado, efecto único y bitácora, y repetir la solicitud con la misma clave de idempotencia.
+- **Riesgo pendiente:** la reconciliación de un lease expirado puede interpretar la ausencia de un archivo dentro del destino como ausencia de efecto aunque exista un archivo creado en raíz antes de fallar su traslado. Añadir prueba de ese caso antes de activar disparadores.
+- **Instrucciones:** actualizar este archivo antes y después de cada operación relevante. Registrar IDs, revisión Git, resultado esperado y resultado observado. Ante respuesta incierta, verificar el efecto por ID antes de reintentar. Escalar únicamente permisos puntuales de sandbox, incluida la autorización de Google para la primera ejecución si la solicita. Mantener producción fuera de la prueba.
+
+## Continuación autorizada
+Base 6c109df. Antes de escribir en Google, se cotejarán cuenta, permisos, ubicación, proyecto y disparadores. Se prepara en paralelo la corrección de recuperación de creaciones.
+
+- Apps Script en Edge: cuenta alexanderurvinacolin@gmail.com, coincide con Composio. Todos los proyectos: ninguno. Mis activadores: 0.
+- Siguiente operación Google prevista: cotejar metadatos y capacidades de los cuatro IDs y la carpeta antes de moverlos.
+
+- Drive 6c109df: los cuatro recursos están activos en raíz, con canMoveItemWithinDrive=true; la carpeta permite añadir hijos. Operación prevista: mover los cuatro IDs al sandbox por el mismo Drive y renombrar el documento. Verificar por ID antes de repetir.
+
+- Drive informó éxito para los cuatro movimientos y el renombrado. En curso: lectura independiente de los mismos cuatro IDs. Luego, leer pestañas de la hoja orquestadora y crear únicamente las que falten.
+
+- Verificación independiente: los cuatro IDs tienen como padre 1ixyAS2gPahX8T0bhmsh7RXymZ7FkHG89; el documento conserva el mismo ID y se llama SANDBOX_DOC. La orquestadora solo tiene Hoja 1. Operación siguiente: crear COLA_ESCRITURA, COLA_TAREAS y REGISTRO_EJECUCIONES en la hoja existente.
+
+- Sheets confirmó alta de pestañas: COLA_ESCRITURA gid 1679567389, COLA_TAREAS gid 1557202463 y REGISTRO_EJECUCIONES gid 1012320555. Próxima escritura: encabezados RAW y una solicitud ficticia AAOS-E2E-01 de APPEND_ROWS a SANDBOX_VACANTES, más encabezado para su destino. Aún no existe dispatcher activo.
+
+- Operación prevista en Apps Script: crear un único proyecto independiente Alexander_Agent_OS_Sandbox en la cuenta comprobada (inventario vacío). Guardar ID inmediatamente. Sin activadores ni implementación pública.
+
+- Google confirmó 63 celdas escritas en orquestación y 2 en la hoja destino, con encabezados y AAOS-E2E-01. Proyecto aislado creado y renombrado: 1oWTSXT3N1zRGDQl4FUymJGunYVtM-a_B692FcL3WhEHuxO0NSL5e5zCi. Aún sin código de la aplicación ni ejecución. Próximo paso: verificar pruebas locales, preparar carga y abrir el editor de ese ID.
+
+- Git 7b52a69. 17 pruebas locales pasaron, incluidas 5 de recuperacion de creaciones. Preparado work/Alexander_Agent_OS_Sandbox.txt con fuente y funcion manual configureAndRunSandbox. Proxima operacion: cargar en Codigo.gs del proyecto identificado y verificar guardado antes de ejecutar.
+
+- Código 7b52a69 cargado en Código.gs del proyecto sandbox, junto con configureAndRunSandbox. El editor mostró guardado en Drive y reconoció configureAndRunSandbox. La función quedó seleccionada.
+- Antes de la ejecución manual: AAOS-E2E-01 está en cola en estado PENDING según la escritura confirmada; el destino fue inicializado con encabezado. Próxima operación: hacer clic en Ejecutar para configurar allowlists limitadas a los IDs del sandbox y procesar una única vez. Si Google pide consentimiento, detenerse en la pantalla de autorización.
+
+- Ejecución manual solicitada. Apps Script mostró «Se requiere autorización». Al revisar permisos, Google presentó «Google no verificó esta app» para el proyecto del usuario, antes de conceder acceso. No se aceptaron permisos. Próxima comprobación de solo lectura: confirmar que la cola siga pendiente y no aparezca el efecto en el destino.
+
+## Estado para el siguiente agente
+
+- Revisión actual y código guardado: 7b52a69. Proyecto: Alexander_Agent_OS_Sandbox, ID 1oWTSXT3N1zRGDQl4FUymJGunYVtM-a_B692FcL3WhEHuxO0NSL5e5zCi.
+- Estado real al cierre: AAOS-E2E-01 sigue PENDING, intentos 0, bitácora solo con encabezado y destino solo con encabezado. Por tanto, la autorización bloqueó el arranque antes de procesar la solicitud. No se activaron disparadores.
+- Alternativas: Composio sí completó y verificó Drive y Sheets; su conexión de Apps Script no está activa. Edge permitió identificar la cuenta, verificar la ausencia de proyectos y activadores, crear el proyecto y guardar el código. La primera ejecución en Google requiere consentimiento del titular.
+- Acción humana indispensable: revisar la solicitud de Google para el proyecto propio y decidir si autoriza los alcances que muestra. La allowlist de ejecución restringe las operaciones a los IDs de prueba, pero no reduce por sí sola los alcances que muestra Google.
+- Reanudación exacta: comprobar primero si AAOS-E2E-01 sigue PENDING. Solo en ese caso ejecutar manualmente configureAndRunSandbox una vez. Leer COLA_ESCRITURA!A2:S2, REGISTRO_EJECUCIONES!A2:M2 y Hoja 1!A2:B3 de SANDBOX_VACANTES. Si se confirma el efecto, agregar AAOS-E2E-02 con igual payload y clave aaos-sandbox-e2e-01. Ejecutar runDispatcherCycle y comprobar CANCELLED, DUPLICATE_IDEMPOTENT y una sola fila de destino. Luego preparar el buzón de Claude. No activar disparadores.
+
+- El usuario indica continuar tras la pantalla de permisos. Antes de reintentar se leerán cola, bitácora y destino por ID. Base 7b52a69.
+
+- AAOS-E2E-01 COMPLETED con un intento; registro EX-b4dba64d SUCCESS/VERIFIED y una fila en destino, misma hoja y fila 2 del resultado. Antes de la prueba de idempotencia: A3:S3 está vacía. Se escribirá AAOS-E2E-02 con el mismo payload y la misma clave.
+
+- Se envió el segundo caso a A3:S3. Antes de ejecutar, quedó previsto usar runDispatcherCycle una sola vez y volver a leer los tres efectos por ID.
+
+- Antes de la integración: BUZONES no contiene BUZON_CLAUDE según lectura exacta. Crear una hoja nativa bajo 17xkRMiAwLU8K6YT8xkEMx5Op7_wGLOFr, con nombre BUZON_CLAUDE, para preparar la prueba posterior.
+
+- BUZON_CLAUDE creado en BUZONES: 1Fh_yllBR1rlGcuWI4-HzDYJ8VatRedfjomVLOIZmpCs. Antes de inicializar Solicitudes se cotejarán las pestañas; en paralelo se verificará el resultado diferido del duplicado.
+
+- Buzón verificado: solo Hoja 1. Crear pestaña Solicitudes. La lectura de AAOS-E2E-02 aún devuelve PENDING/0; revisar el historial de Apps Script y cotejar la salida antes de repetir.
+
+- Solicitudes creada, gid 1711758094. Se escribirán sus nueve encabezados y la tarea pendiente AAOS-CLAUDE-01, sin enviar nada a Claude. El segundo ciclo terminó en el editor; la lectura anterior no mostró cambio de estado ni del heartbeat. Consultar nuevamente tras completar escrituras independientes.
+
+- Encabezados de Solicitudes y tarea AAOS-CLAUDE-01 confirmados por las respuestas de escritura. Próxima operación: agregar INBOX_CLAUDE_ID=1Fh_yllBR1rlGcuWI4-HzDYJ8VatRedfjomVLOIZmpCs en Apps Script, sin compartir recursos ni activar disparadores.
+
+- INBOX_CLAUDE_ID guardado y verificado en la interfaz. Estado leído por ID: PENDING. Si permanece PENDING, ejecutar manualmente runDispatcherCycle tras confirmar la función seleccionada y esperar fin del ciclo.
+
+## Primera ejecución real verificada
+
+- Git 7b52a69, proyecto Alexander_Agent_OS_Sandbox. AAOS-E2E-01 COMPLETED, intento 1, EX-b4dba64d SUCCESS/VERIFIED, efecto en Hoja 1!A2:B2. La fila y el resultado registrado coinciden.
+- AAOS-E2E-02 CANCELLED con DUPLICATE_IDEMPOTENT; el resultado conservó la referencia del primer caso y SANDBOX_VACANTES contiene una sola fila de efecto.
+- BUZON_CLAUDE 1Fh_yllBR1rlGcuWI4-HzDYJ8VatRedfjomVLOIZmpCs, pestaña Solicitudes y nueve encabezados verificados, sin solicitud escrita por Claude. INBOX_CLAUDE_ID configurado y tarea AAOS-CLAUDE-01 preparada en COLA_TAREAS fila 2. Cero disparadores creados.
+- Siguiente acción: Claude consume AAOS-CLAUDE-01 y escribe la fila estructurada en Solicitudes. Ejecutar manualmente runDispatcherCycle y verificar INGESTED, canal CH_CLAUDE, COMPLETED, efecto único, audit y resultado compartido mediante las hojas existentes. La primera prueba interproveedor sigue pendiente de la participación real de Claude.
+
+- Continuación: verificar por lectura el buzón, cola, bitácora y destino antes de ejecutar AAOS-CLAUDE-01. Base 7b52a69. Disparadores desactivados.
+
+- AAOS-CLAUDE-01 verificada: INGESTED, CH_CLAUDE (procedencia por ID del buzón), COMPLETED, EX-920a395f SUCCESS/VERIFIED y una sola fila en Hoja 1!A3:B3. COLA_TAREAS fila 2 sigue PENDING, sin QA explícito pendiente. Se registrará evidencia y cierre manual del caso comprobado.
+
+- Cierre manual confirmado por Sheets: H2:J2 contiene evidencia, PASSED y DONE. Comienza la implementación local de ingestión reanudable y cierre declarativo de tareas. No se cargará código nuevo ni se habilitarán disparadores en esta fase.
+
+- Cierre de AAOS-CLAUDE-01 releído: DONE. Commit candidato local 41af2c9; 23 pruebas aprobadas y seis módulos revisados con node --check. Antes de escribir AAOS-CLAUDE-02: COLA_TAREAS A3:L3 y Solicitudes A3:I3 vacías. Se registrará solo la tarea en COLA_TAREAS; Claude deberá escribir el buzón durante el ensayo autorizado.
+
+## Integración manual interproveedor y ensayo programado preparado
+
+- AAOS-CLAUDE-01: hoja de origen INGESTED; COLA_ESCRITURA COMPLETED en un intento, CH_CLAUDE registra el origen por ID del buzón y no autentica criptográficamente al emisor. Una sola fila real en SANDBOX_VACANTES Hoja 1!A3:B3. Bitácora EX-920a395f SUCCESS/VERIFIED, destino y fila coinciden. COLA_TAREAS DONE y PASSED tras revisión directa de la evidencia.
+- 41af2c9 es la revisión candidata local. 7b52a69 permanece desplegada. Se comprobó localmente deduplicación tras fallar el acuse, conflictos de ID, bloqueo y pausa, bloqueo de claves con efectos inciertos, auditoría y QA para el cierre, y publicación de errores. 23 pruebas pasaron y seis módulos .gs superaron revisión de sintaxis. No se activaron disparadores.
+- AAOS-CLAUDE-02 está PENDING en COLA_TAREAS fila 3, con QA_STATUS NOT_REQUIRED para este caso ficticio que usa aceptación por bitácora verificada. Solicitudes fila 3 sigue vacía. No se programó Claude y no se amplió acceso.
+- Siguiente acción exacta: cargar 41af2c9 en el proyecto sandbox, conservar propiedades y hacer prueba manual de arranque y SYSTEM_PAUSED con caso ficticio, sin consumir AAOS-CLAUDE-02. Obtener autorización específica antes de activar la ejecución programada de Claude y el disparador temporal de Apps Script, según docs/02_INSTALACION_APPS_SCRIPT.md. Solo después ejecutar el ensayo, verificar cierre por bitácora y efecto único, y detener las programaciones de prueba.
+
+- Continuación autorizada: validar y respaldar 7b52a69, cargar 41af2c9 en el proyecto existente, probar controles con casos independientes y preparar ensayo temporal. No consumir AAOS-CLAUDE-02.
+
+- Respaldo de la versión desplegada: work/Alexander_Agent_OS_Sandbox_7b52a69.txt, SHA256 D85AF37362CBB8F908BB07586C1468CA55A78A8F4CDABFACFBE8C985EDCD8D15. Base candidata 41af2c9; eeefc8e corrige filas reservadas vacías y añade la regresión independiente. 24 pruebas locales aprobadas. Próxima operación: reemplazar Código.gs del mismo sandbox con eeefc8e, conservar propiedades y verificar el guardado.
+
+- eeefc8e guardada en Código.gs del proyecto existente; cabecera confirmada tras volver al editor. Configuración conservada. Inventario de Apps Script: 0 activadores. Próxima operación: ejecutar runSandboxAutonomyRegression, que solo usa AAOS-REG-41AF y no escribe AAOS-CLAUDE-02.
+
+- Primer intento de regresión falló antes de escribir: el arnés llamó a getAllowlist, que es privada. Solo el arnés fue corregido en a21d0db; se aplicará al proyecto y se repetirá la regresión tras verificar la ausencia de fixtures.
+
+- Regresión real a21d0db: EX-cacf6284 SUCCESS/VERIFIED, una fila fixture; EX-7ec70a6b TARGET_NOT_ALLOWLISTED; EX-6f085bf6 DUPLICATE_IDEMPOTENT. Fixture PASSED/DONE; AAOS-CLAUDE-02 PENDING y sin fila de buzón. Siguiente: corroborar marcador de prueba completa y probar concurrencia sin tocar la tarea autónoma.
+
+- Regresión real completada: SANDBOX_REGRESSION_PASSED (12:09:43, Ciudad de México). Contención real: bloqueo adquirido 12:10:40; dispatcher contendiente 12:10:40–12:10:51; heartbeat permaneció 12:09:40. SYSTEM_PAUSED quedó FALSE. Se prepara temporizador de diez minutos con cese al finalizar AAOS-CLAUDE-02 o al vencer la ventana.
+
+- Temporizador acotado preparado en d149862, intervalo diez minutos, ventana de 45 minutos, eliminación al finalizar DONE o vencer. Próxima escritura: añadir el módulo al proyecto sandbox y verificar guardado antes de iniciar el instalador.
+
+- Módulo temporizador d149862 guardado en el proyecto. Antes del instalador: se verificó inventario 0, regresión y contención aprobadas, prueba AU aún PENDING. Se intentará crear un único activador de 10 minutos con vencimiento de 45 minutos. Si Google solicita permisos adicionales, se documentará y se verificará que no exista activador.
+
+
+- Intento de instalar d149862: Google mostró Se requiere autorización. Se confirmó 0 activadores después. Prompt exacto entregado como PROMPT_CLAUDE_AAOS-CLAUDE-02.md.
+
+- Reanudación d149862: Claude trig_01RynKoqMkhAewtHjP9GArEz preparado, desactivado y sin horario. Antes de ejecutar el instalador se verificará si el consentimiento ya produjo un activador.
+
+
+- Consentimiento resuelto: inventario de 1 activador, sin repetir el instalador en esta sesión. SANDBOX_TRIGGER_ARMED 5288938573226049536 2026-12-09T19:05:54.689Z. Historial: primer tick por tiempo completado 12:22:30. Confirmados estado PENDING y fila A3:I3 vacía.
+
+
+## Dictamen de verificación del ensayo AAOS-CLAUDE-02
+
+- PASS, revisión desplegada d149862. Programación Claude trig_01RynKoqMkhAewtHjP9GArEz, única y completada, historial 12:28 (sesión cse_01Q4DTq18Ca43NRCApY1rtuD). Apps Script runSandboxClaude02Tick, ejecución basada en el tiempo a las 12:32:30, completada en 9.764 s. No se hizo ejecución manual ni escritura correctiva.
+- BUZON_CLAUDE Solicitudes!A3:I3: una solicitud con clave aaos-claude-02, INGESTED. COLA_ESCRITURA fila 8: CH_CLAUDE, COMPLETED, intento 1. El canal indica el ID del buzón. Ingreso 12:32:33.268, fin 12:32:35.948.
+- REGISTRO_EJECUCIONES fila 8: EX-57061c6c, SUCCESS/VERIFIED, 12:32:36.090. El resultado y SANDBOX_VACANTES Hoja 1!A5:B5 coinciden. Revisión de columnas completas: una solicitud, una ejecución efectiva, una fila de destino y una tarea con el ID.
+- COLA_TAREAS fila 3: DONE y RESULT enlazado con EX-57061c6c. Activadores del proyecto después del ciclo: 0. Claude muestra Completado, frecuencia Una vez.
+- Producción: sin modificaciones observadas desde 12:20:54.689 en el inventario visible completo de TRANSICIÓN PROFESIONAL (14 carpetas consultadas, 37 elementos, sin paginación pendiente), ni en el Radar de Empleo · Postulaciones fuera de ese árbol. Evidencia basada en metadatos de modificación, no en un historial global de auditoría.
+- Career Agent: Radar de Empleo · Postulaciones tiene Postulaciones; SEGUIMIENTO_VACANTES tiene Vacantes y Bitácora de búsqueda. Pendientes antes de producción: asignar fuentes de verdad y operación por pestaña; deduplicar por fuente/ID o URL canónica; pilotar con lectura y datos de prueba; separar permisos de ingestión de las escrituras aprobadas; exigir revisión para postulaciones o mensajes externos; definir auditoría, reconciliación, kill-switch, rollback y autorización del piloto. Ningún cambio productivo realizado.
+
+
+## Integración Graphify local
+
+- Revisión d9367d9, código de Apps Script y pruebas autónomas preservados. Graphify 0.9.129 y uv 0.13.13 en work/graphify-runtime. Skill de Codex registrada en el proyecto, sin hook activo. Procedimiento versionado en docs/05_GRAPHIFY_LOCAL.md.
+- Grafo generado en graphify-out del repositorio y copia en outputs/graphify-out. 106 nodos, 153 aristas extraídas, 12 comunidades. Corpus estructural saneado; las pruebas de incremental y reconstrucción pasaron. Sin semántica, publicación, conexiones remotas del visor ni nuevos servicios persistentes.
+- Siguiente acción para Graphify: usar consultas locales sobre el grafo y validar en el código; para compartir una futura memoria profesional, acordar primero corpus y autorización de publicación. Para Career Agent siga el piloto de lectura ya descrito en el estado vigente.
+
+- Memoria universal piloto: lectura de 14 carpetas y 37 elementos en TRANSICIÓN PROFESIONAL. El sandbox tiene solo permiso individual de propietario y no existe MEMORIA_COMPARTIDA_PRUEBA. Se creará solo esa carpeta; sin cambios de compartición.
+
+- Carpeta privada verificada con propietario único: 1Q04AANctpCQ4VdFU_BnCYDyTn1dVx4-m. Corpus 2026-12-09.1 verificado localmente: 106 nodos, 153 aristas; sin coincidencias de credenciales, correo, IDs vinculados ni rutas de usuario. Se cargarán cuatro archivos técnicos.
+
+
+## Memoria institucional y piloto privado
+
+- Inventario visible de TRANSICIÓN PROFESIONAL: 14 carpetas consultadas y 37 elementos. Originales preservados. INVENTARIO_MEMORIA_INSTITUCIONAL.md y BASELINE_FUENTES_MEMORIA.json registran las fuentes seleccionadas, IDs, fechas y responsabilidades propuestas. Los estados de Sheets siguen operativos por separado.
+- Carpeta privada 1Q04AANctpCQ4VdFU_BnCYDyTn1dVx4-m bajo 99_SANDBOX_PRUEBAS. Se verificó un único propietario y cuatro archivos con shared=false. No se hicieron cambios de compartición.
+- Instantánea AAOS-TECH-SNAPSHOT 2026-12-09.1. CONTEXT_BOOTSTRAP.md 1KFwUukalDHt4WziCglJsaVjEQcgGEC3N; GRAPH_REPORT.md 193mEyM8CcGu1KMIxSLTBgXgM2SAbuwpm; MANIFEST.json 1kesr9t633Sc8MLWb4XcsnJdW9mTlMYWI; graph.json 1W4zJjNzTG1egBOcs2nA2aISLIUcGC9rG. Los cuatro metadatos y sumas de comprobación coincidieron con las copias locales.
+- No se crearon Projects ni se ejecutaron pruebas en nombre de otros proveedores. Se entregó configuración y ocho preguntas comunes. Las vías de lectura por Drive dependen de cada conector; la disponibilidad de formatos Markdown/JSON debe probarse. Lee desde originales si necesitas datos operativos vigentes.
+- Graphify mantiene su runtime y d9367d9 local; Apps Script sigue en d149862. Sin sincronizaciones persistentes, nuevos servicios ni cambios de producción.
+
+- Fase Projects: ambos Projects privados creados. Claude verificó hashes de memoria; ChatGPT reportó acceso vía Composio, aunque su conexión nativa de Drive sigue sin autorizar. BUZONES contiene solo BUZON_CLAUDE. Se creará BUZON_CHATGPT aislado para comprobar escritura real, sin crear la solicitud desde Codex.
+
+- BUZON_CHATGPT 1r8gkUGoOKOryQ4wTA9Da66z_U7ritLEEyzF3i6bbPKo creado privado dentro de BUZONES; solo 9 encabezados inicializados por Codex. Se pidió a ChatGPT operar AAOS-GPT-01 desde su Project, sin escribir en su nombre. Próximo: verificar y configurar INBOX_CHATGPT_ID solo en Apps Script sandbox.
+
+- ChatGPT escribió AAOS-GPT-01 por Composio. Lectura independiente confirmó una fila NEW, destino ficticio permitido y cero filas de efecto. INBOX_CHATGPT_ID configurado en sandbox; el siguiente paso verificable es un solo ciclo manual de runDispatcherCycle.
+
+
+### Estado anterior a la integración de Projects
+
+- **Fecha:** 9 de diciembre de 2026, Ciudad de México.
+- **Objetivo actual:** validar recuperación de memoria compartida 2026-12-09.1 desde ChatGPT Projects y Claude Projects; preparar acceso de lectura en Gemini/Antigravity.
+- **Revisiones:** d9367d9 en Git local para Graphify; d149862 sigue desplegada en Apps Script. Respaldo 7b52a69 conservado.
+- **Última tarea completada:** inventario institucional y publicación privada de cuatro archivos técnicos, con permisos y exactitud comprobados.
+- **Estado del ensayo:** PASS. Claude ejecutó una vez a las 12:28 y Apps Script ejecutó por tiempo a las 12:32:30 del 9 de diciembre (hora de Ciudad de México). AAOS-CLAUDE-02 está DONE; 0 activadores del proyecto.
+- **Bloqueo:** falta prueba real de recuperación desde ambos Projects. El permiso del sandbox sigue siendo individual; no se ampliaron accesos. Career Agent productivo requiere autorización aparte.
+- **Siguiente acción exacta:** Chief of Staff usa PROJECTS_Y_PRUEBAS_MEMORIA.md para configurar los dos Projects privados y cotejar las ocho respuestas, los archivos recuperados, la versión y el método de acceso.
+- **Pruebas:** 24 locales del repositorio y simulación del temporizador (instalación única, bloqueo de llamada manual, vencimiento y eliminación en DONE). En Google, EX-cacf6284 SUCCESS/VERIFIED, EX-7ec70a6b rechazo por destino y EX-6f085bf6 duplicado. El contender salió en aproximadamente diez segundos con el bloqueo aún retenido y el heartbeat sin cambios.
+- **Cierre:** cotejar los historiales programados de ambos proveedores, INGESTED, COMPLETED, SUCCESS/VERIFIED, un solo efecto y DONE. Verificar que el temporizador desaparezca al terminar o al primer tick posterior al vencimiento, y que Claude no tenga ejecuciones futuras. Si es necesario, retirar solo el temporizador de la prueba. Producción fuera del alcance.
+
+### Fase Projects y delegación ChatGPT
+
+- AAOS-GPT-01: BUZON_CHATGPT 1r8gkUGoOKOryQ4wTA9Da66z_U7ritLEEyzF3i6bbPKo gid 1753622928. Una solicitud real de ChatGPT por Composio, INGESTED, CH_CHATGPT, COMPLETED, EX-faedec35 SUCCESS/VERIFIED, una fila en SANDBOX_VACANTES A6:B6. Dispatcher ejecutado manualmente una vez por Codex; ChatGPT recuperó el recibo. Claude y ChatGPT devolvieron el valor nuevo MEM-10 desde la nube sin adjunto.
+- Se preservaron las fuentes originales, el núcleo y permisos. Producción: 37 elementos visibles y fechas sin cambios en 14 carpetas, cero activadores del proyecto.
+- Evidencias y enlaces detallados en INFORME_INTEGRACION_PROVEEDORES.md. Instrucciones completas versionadas en docs/projects y disponibles como entregables locales.
+
+### Cierre de fase y ubicación del checkpoint
+
+- El checkpoint de integración existía en outputs desde el cierre de la fase. Se incorporó al repositorio como fuente canónica y la copia en outputs queda como entregable.
+- AGENTS.md exige actualizar el estado vigente, conservar el historial, guardar la versión canónica y verificar la copia de entrega al cerrar cada fase, incluidos los cierres con bloqueo. El registro es local y contiene referencias privadas.
