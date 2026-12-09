@@ -44,6 +44,7 @@ function runDispatcherCycle() {
   }
 
   try {
+    if (OS_SECURITY.isSystemPaused()) return;
     var orchId = props.getProperty('OS_ORQUESTACION_ID');
     if (!orchId) return;
 
@@ -70,8 +71,15 @@ function runDispatcherCycle() {
     var values = qSheet.getDataRange().getValues();
     var nowMs = Date.now();
     var seenIdempotency = buildCompletedIdempotencyMap(values);
+    var uncertainKeys = Object.create(null);
+    for (var j = 1; j < values.length; j++) {
+      if (requiresReconciliation(values[j][COL.EXECUTION_STATUS])) {
+        uncertainKeys[String(values[j][COL.IDEMPOTENCY_KEY])] = true;
+      }
+    }
 
     for (var i = 1; i < values.length; i++) {
+      if (OS_SECURITY.isSystemPaused()) return;
       var rowNum = i + 1;
       var row = values[i];
       var status = String(row[COL.EXECUTION_STATUS] || '').trim();
@@ -93,7 +101,12 @@ function runDispatcherCycle() {
         continue;
       }
 
+      var key = String(row[COL.IDEMPOTENCY_KEY] || '');
+      if (key && uncertainKeys[key]) continue;
       processQueueRow(props, ss, qSheet, rowNum, row, seenIdempotency);
+      if (key && requiresReconciliation(qSheet.getRange(rowNum, COL.EXECUTION_STATUS + 1).getValue())) {
+        uncertainKeys[key] = true;
+      }
 
       // Cortar antes de acercarse al limite duro de 6 min por ejecucion
       if (Date.now() - startMs > 240000) {
@@ -102,6 +115,8 @@ function runDispatcherCycle() {
     }
 
     // 4. Monitorear tareas estancadas en COLA_TAREAS (T15)
+    if (OS_SECURITY.isSystemPaused()) return;
+    updateTaskOutcomes(props, ss, qSheet);
     checkStaleTasks(ss);
 
     // 5. Actualizar heartbeat y metrica diaria
@@ -111,8 +126,12 @@ function runDispatcherCycle() {
   }
 }
 
+function requiresReconciliation(status) {
+  return status === 'RUNNING' || status === 'RECONCILING' || status === 'RECONCILIATION_REQUIRED';
+}
+
 function buildCompletedIdempotencyMap(values) {
-  var map = {};
+  var map = Object.create(null);
   for (var i = 1; i < values.length; i++) {
     var st = String(values[i][COL.EXECUTION_STATUS] || '');
     var ik = String(values[i][COL.IDEMPOTENCY_KEY] || '');
@@ -179,9 +198,9 @@ function processQueueRow(props, ss, qSheet, rowNum, row, seenIdempotency) {
   var execStart = Date.now();
   var leaseIso = new Date(execStart + LEASE_SECONDS * 1000).toISOString();
   var attempts = Number(req.attempts || 0) + 1;
-  qSheet.getRange(rowNum, COL.EXECUTION_STATUS + 1).setValue('RUNNING');
-  qSheet.getRange(rowNum, COL.ATTEMPTS + 1).setValue(attempts);
   qSheet.getRange(rowNum, COL.LEASE_UNTIL + 1).setValue(leaseIso);
+  qSheet.getRange(rowNum, COL.ATTEMPTS + 1).setValue(attempts);
+  qSheet.getRange(rowNum, COL.EXECUTION_STATUS + 1).setValue('RUNNING');
   SpreadsheetApp.flush();
 
   var resJson;
@@ -256,15 +275,38 @@ function ingestInboxIfConfigured(props, orchSs, propKey, channelName) {
 
   var qSheet = orchSs.getSheetByName('COLA_ESCRITURA');
   var inData = inSheet.getDataRange().getValues();
+  var queued = Object.create(null);
+  var queueRows = qSheet.getDataRange().getValues();
+  for (var q = 1; q < queueRows.length; q++) {
+    var existing = queueRows[q];
+    if (existing[COL.SOURCE_INBOX] !== inboxId) continue;
+    var existingId = String(existing[COL.REQUEST_ID]);
+    queued[existingId] = queued[existingId] ? { conflict: true } : {
+      hash: String(existing[COL.PAYLOAD_SHA256]),
+      key: String(existing[COL.IDEMPOTENCY_KEY])
+    };
+  }
   // Columnas minimas en buzon: [request_id, requester, operation, target_id, payload_json, reason, idempotency_key, expected_version, ingest_status]
   for (var i = 1; i < inData.length; i++) {
     var st = String(inData[i][8] || '').trim();
     if (st !== 'NEW' && st !== '') continue;
-    var reqId = String(inData[i][0] || Utilities.getUuid());
+    var reqId = String(inData[i][0] || '').trim();
+    var key = String(inData[i][6] || '').trim();
+    if (!/^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$/.test(reqId) ||
+        !/^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$/.test(key)) {
+      inSheet.getRange(i + 1, 9).setValue('INVALID_REQUEST_ID_OR_KEY');
+      continue;
+    }
     var op = String(inData[i][2] || '');
     var tgt = String(inData[i][3] || '');
     var pay = String(inData[i][4] || '');
     var hash = OS_SECURITY.computePayloadHash(op, tgt, pay);
+    var prior = queued[reqId];
+    if (prior) {
+      var same = !prior.conflict && prior.hash === hash && prior.key === key;
+      inSheet.getRange(i + 1, 9).setValue(same ? 'INGESTED' : 'REQUEST_ID_CONFLICT');
+      continue;
+    }
 
     var safeRow = OS_SECURITY.sanitizeMatrix([[
       reqId,
@@ -277,7 +319,7 @@ function ingestInboxIfConfigured(props, orchSs, propKey, channelName) {
       pay,
       hash,
       String(inData[i][5] || ''),
-      String(inData[i][6] || ''),
+      key,
       String(inData[i][7] || ''),
       'PENDING_EVAL',
       'PENDING',
@@ -288,7 +330,66 @@ function ingestInboxIfConfigured(props, orchSs, propKey, channelName) {
       ''
     ]]);
     qSheet.appendRow(safeRow[0]);
+    SpreadsheetApp.flush();
+    queued[reqId] = { hash: hash, key: key };
     inSheet.getRange(i + 1, 9).setValue('INGESTED');
+  }
+}
+
+
+/** Opt-in: match the exact request prescribed in COLA_TAREAS and verified in the audit. */
+function updateTaskOutcomes(props, ss, qSheet) {
+  var tasks = ss.getSheetByName('COLA_TAREAS');
+  var inboxId = props.getProperty('INBOX_CLAUDE_ID');
+  if (!tasks || !inboxId || tasks.getLastRow() <= 1) return;
+
+  var queue = qSheet.getDataRange().getValues().slice(1);
+  var audit = ss.getSheetByName('REGISTRO_EJECUCIONES').getDataRange().getValues().slice(1);
+  var rows = tasks.getDataRange().getValues();
+  var auditValid;
+  for (var i = 1; i < rows.length; i++) {
+    var task = rows[i];
+    if (task[3] !== 'Claude' || ['PENDING', 'CLAIMED', 'IN_PROGRESS', 'STALE'].indexOf(task[9]) === -1) continue;
+    var instructions;
+    try {
+      instructions = JSON.parse(task[5]);
+    } catch (error) {
+      continue;
+    }
+    if (!instructions || instructions.acceptance !== 'VERIFIED_APPEND' || instructions.spreadsheet_id !== inboxId) continue;
+    var expected = instructions.values && instructions.values[0];
+    if (!Array.isArray(expected) || expected[0] !== task[0] || expected[2] !== 'APPEND_ROWS') continue;
+
+    var matches = queue.filter(function (row) {
+      return row[COL.REQUEST_ID] === task[0] && row[COL.SOURCE_INBOX] === inboxId &&
+        row[COL.AUTH_CHANNEL] === 'CH_CLAUDE' && row[COL.OPERATION] === expected[2] &&
+        row[COL.TARGET_ID] === expected[3] && row[COL.PAYLOAD_JSON] === expected[4] &&
+        row[COL.IDEMPOTENCY_KEY] === expected[6];
+    });
+    if (matches.length !== 1) continue;
+
+    var request = matches[0];
+    var result = String(request[COL.RESULT_JSON] || '');
+    var status = request[COL.EXECUTION_STATUS];
+    var info = { request_id: task[0], execution_status: status, result_json: result,
+      error: String(request[COL.LAST_ERROR] || '') };
+    var proof = audit.filter(function (record) {
+      return record[3] === task[0] && record[4] === 'CH_CLAUDE' &&
+        record[5] === expected[2] && record[6] === 'SUCCESS' &&
+        record[8] === 'VERIFIED' && record[9] === result;
+    });
+    if (status === 'COMPLETED' && result && proof.length === 1) {
+      if (auditValid === undefined) auditValid = verifyAuditLogChain().ok;
+      if (auditValid) info.audit_id = proof[0][0];
+    }
+    var encoded = JSON.stringify(info);
+    if (String(task[7] || '') !== encoded) {
+      tasks.getRange(i + 1, 8).setNumberFormat('@').setValue(encoded);
+      SpreadsheetApp.flush();
+    }
+    if (info.audit_id && (task[8] === 'PASSED' || task[8] === 'NOT_REQUIRED')) {
+      tasks.getRange(i + 1, 10).setValue('DONE');
+    }
   }
 }
 

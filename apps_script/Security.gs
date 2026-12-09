@@ -43,9 +43,9 @@ var OS_SECURITY = (function () {
 
   function getAllowlist(propKey) {
     var raw = getProps().getProperty(propKey);
-    if (!raw) return {};
+    if (!raw) return Object.create(null);
     var arr = JSON.parse(raw);
-    var map = {};
+    var map = Object.create(null);
     for (var i = 0; i < arr.length; i++) {
       map[String(arr[i])] = true;
     }
@@ -104,11 +104,11 @@ var OS_SECURITY = (function () {
   }
 
   function validateClosedKeys(obj, requiredKeys, optionalKeys) {
-    var allowed = {};
+    var allowed = Object.create(null);
     var i;
     for (i = 0; i < requiredKeys.length; i++) {
       var rk = requiredKeys[i];
-      if (!(rk in obj)) {
+      if (!Object.prototype.hasOwnProperty.call(obj, rk)) {
         return 'Falta clave obligatoria en payload: ' + rk;
       }
       allowed[rk] = true;
@@ -126,7 +126,7 @@ var OS_SECURITY = (function () {
   }
 
   function validateRequest(req) {
-    if (!ALLOWED_OPERATIONS[req.operation]) {
+    if (!Object.prototype.hasOwnProperty.call(ALLOWED_OPERATIONS, req.operation)) {
       return { ok: false, code: 'UNKNOWN_OPERATION', message: 'Operacion no permitida: ' + req.operation };
     }
     if (containsSecret(req.payload_json) || containsSecret(req.reason)) {

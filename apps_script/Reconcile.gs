@@ -159,7 +159,7 @@ var OS_RECONCILE = (function () {
             note: 'Coincidencia parcial de filas en destino; intervencion humana requerida para evitar duplicados.'
           };
         }
-        return { state: 'RETRY_PENDING', note: 'Filas no encontradas en cola de hoja; seguro reintentar.' };
+        return { state: 'RECONCILIATION_REQUIRED', note: 'La busqueda de filas es parcial; verificar destino antes de reintentar.' };
       }
 
       case 'RENAME_FILE': {
