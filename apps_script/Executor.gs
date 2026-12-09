@@ -10,7 +10,9 @@ var OS_EXECUTOR = (function () {
 
     switch (req.operation) {
       case 'CREATE_DOC': {
-        var doc = DocumentApp.create(payload.title);
+        var journal = OS_RECONCILE.reserveCreation(req);
+        var doc = DocumentApp.create(journal);
+        OS_RECONCILE.recordCreatedId(journal, doc.getId());
         var docBody = doc.getBody();
         docBody.setText(payload.content);
         doc.saveAndClose();
@@ -18,7 +20,8 @@ var OS_EXECUTOR = (function () {
         var docFile = DriveApp.getFileById(doc.getId());
         var destFolder = DriveApp.getFolderById(payload.parentFolderId);
         docFile.moveTo(destFolder);
-        docFile.setDescription(marker);
+        docFile.setDescription(journal);
+        docFile.setName(payload.title);
 
         // Verificacion post-escritura
         var verifiedDoc = DocumentApp.openById(doc.getId());
@@ -31,15 +34,19 @@ var OS_EXECUTOR = (function () {
       }
 
       case 'CREATE_SHEET': {
-        var ss = SpreadsheetApp.create(payload.title);
+        var journal = OS_RECONCILE.reserveCreation(req);
+        var ss = SpreadsheetApp.create(journal);
+        OS_RECONCILE.recordCreatedId(journal, ss.getId());
         var sheet = ss.getSheets()[0];
         sheet.setName(payload.tabName);
         var safeHeaders = OS_SECURITY.sanitizeMatrix([payload.headers]);
         sheet.getRange(1, 1, 1, safeHeaders[0].length).setNumberFormat('@').setValues(safeHeaders);
 
+        SpreadsheetApp.flush();
         var ssFile = DriveApp.getFileById(ss.getId());
         ssFile.moveTo(DriveApp.getFolderById(payload.parentFolderId));
-        ssFile.setDescription(marker);
+        ssFile.setDescription(journal);
+        ssFile.setName(payload.title);
 
         result = {
           fileId: ss.getId(),

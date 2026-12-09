@@ -76,7 +76,7 @@ function runDispatcherCycle() {
       var row = values[i];
       var status = String(row[COL.EXECUTION_STATUS] || '').trim();
 
-      if (status === 'RUNNING') {
+      if (status === 'RUNNING' || status === 'RECONCILING') {
         var leaseStr = String(row[COL.LEASE_UNTIL] || '');
         var leaseMs = leaseStr ? Date.parse(leaseStr) : 0;
         if (leaseMs && leaseMs < nowMs) {
@@ -240,7 +240,10 @@ function handleExpiredLease(ss, qSheet, rowNum, row) {
     qSheet.getRange(rowNum, COL.EXECUTION_STATUS + 1).setValue('RECONCILIATION_REQUIRED');
     qSheet.getRange(rowNum, COL.LEASE_UNTIL + 1).setValue('');
     qSheet.getRange(rowNum, COL.LAST_ERROR + 1).setNumberFormat('@').setValue(rec.note);
-    appendAuditLog(ss, req.request_id, req.authenticated_channel, req.operation, 'FAILED', 0, 'MISMATCH', '', rec.note);
+    if (rec.resultJson) {
+      qSheet.getRange(rowNum, COL.RESULT_JSON + 1).setNumberFormat('@').setValue(rec.resultJson);
+    }
+    appendAuditLog(ss, req.request_id, req.authenticated_channel, req.operation, 'FAILED', 0, 'MISMATCH', rec.resultJson || '', rec.note);
   }
 }
 

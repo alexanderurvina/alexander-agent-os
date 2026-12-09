@@ -20,6 +20,70 @@ var OS_RECONCILE = (function () {
     return null;
   }
 
+  function creationJournalKey(req) {
+    return 'AAOS_CREATE_' + OS_SECURITY.sha256Hex(String(req.idempotency_key));
+  }
+
+  function reserveCreation(req) {
+    if (!String(req.idempotency_key || '').trim()) {
+      throw new Error('Se requiere idempotency_key para crear documentos u hojas.');
+    }
+    var journal = creationJournalKey(req);
+    var props = PropertiesService.getScriptProperties();
+    if (props.getProperty(journal)) {
+      throw new Error('La creacion ya fue reservada y requiere reconciliacion.');
+    }
+    props.setProperty(journal, JSON.stringify({ hash: req.payload_sha256 }));
+    return journal;
+  }
+
+  function recordCreatedId(journal, fileId) {
+    var props = PropertiesService.getScriptProperties();
+    var entry = JSON.parse(props.getProperty(journal));
+    entry.fileId = fileId;
+    props.setProperty(journal, JSON.stringify(entry));
+  }
+
+  function recoverCreation(req, payload) {
+    var journal = creationJournalKey(req);
+    var stored = PropertiesService.getScriptProperties().getProperty(journal);
+    var entry = stored ? JSON.parse(stored) : {};
+    var result = { state: 'RECONCILIATION_REQUIRED', note: 'Creacion incierta; verificar antes de repetir.' };
+    if (!stored || entry.hash !== req.payload_sha256) return result;
+
+    var file;
+    if (entry.fileId) {
+      try {
+        file = DriveApp.getFileById(entry.fileId);
+      } catch (error) {
+        result.resultJson = JSON.stringify({ fileId: entry.fileId });
+        return result;
+      }
+    } else {
+      var pending = DriveApp.getFilesByName(journal);
+      if (!pending.hasNext()) return result;
+      file = pending.next();
+      if (pending.hasNext()) {
+        result.note = 'Mas de un recurso tiene el identificador provisional.';
+        return result;
+      }
+    }
+
+    result.resultJson = JSON.stringify({ fileId: file.getId(), url: file.getUrl() });
+    var parents = file.getParents();
+    while (parents.hasNext()) {
+      if (parents.next().getId() === payload.parentFolderId &&
+          !file.isTrashed() && file.getDescription() === journal &&
+          file.getName() === payload.title) {
+        result.state = 'RECONCILED';
+        result.note = 'Recurso finalizado encontrado por el registro persistente.';
+        return result;
+      }
+    }
+    result.note = 'Recurso localizado; verificar contenido y destino antes de completar.';
+    return result;
+  }
+
   function rowFingerprint(row) {
     var normalized = [];
     for (var i = 0; i < row.length; i++) {
@@ -60,17 +124,8 @@ var OS_RECONCILE = (function () {
   function reconcileInterruptedRequest(req, payload) {
     switch (req.operation) {
       case 'CREATE_DOC':
-      case 'CREATE_SHEET': {
-        var existing = findCreatedFileByIdempotency(payload.parentFolderId, req.idempotency_key);
-        if (existing) {
-          return {
-            state: 'RECONCILED',
-            resultJson: JSON.stringify({ fileId: existing.getId(), url: existing.getUrl(), reconciled: true }),
-            note: 'Archivo existente encontrado por idempotency_key tras interrupcion.'
-          };
-        }
-        return { state: 'RETRY_PENDING', note: 'Archivo no encontrado en destino; seguro reintentar.' };
-      }
+      case 'CREATE_SHEET':
+        return recoverCreation(req, payload);
 
       case 'COPY_FILE': {
         var existingCopy = findCreatedFileByIdempotency(payload.destFolderId, req.idempotency_key);
@@ -148,6 +203,8 @@ var OS_RECONCILE = (function () {
   }
 
   return {
+    reserveCreation: reserveCreation,
+    recordCreatedId: recordCreatedId,
     reconcileInterruptedRequest: reconcileInterruptedRequest,
     rowFingerprint: rowFingerprint
   };

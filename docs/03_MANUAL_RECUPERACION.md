@@ -24,3 +24,9 @@
 - **Si cae Claude Pro / Cowork:** Las tareas pendientes quedan en `COLA_TAREAS` (`QUEUED`). Antigravity (o Python local con Playwright bajo demanda) retoma la lectura de `SEGUIMIENTO_VACANTES` y `00_CONTEXT`.
 - **Si cae ChatGPT Plus:** El estudio y la QA cruzada pasan temporalmente a Antigravity / Claude sin pérdida de memoria en `03_FORMACION`.
 - **Si se cancelan todas las suscripciones de IA:** Google Drive, Sheets y Apps Script continúan operando a costo `$0/mes` (backups, control de colas y alertas por correo).
+
+## Creaciones interrumpidas
+
+Para CREATE_DOC y CREATE_SHEET, cada clave de idempotencia reserva una entrada en ScriptProperties antes de crear el recurso. El nombre inicial contiene el identificador de esa reserva. El ID retornado queda guardado antes de editar o trasladar el archivo. Se aplica el título definitivo tras la inicialización y el traslado. Con lease vencido, el dispatcher busca primero por ID y, si el ID todavía no se guardó, por el nombre provisional exacto en Drive. La reconciliación registra el ID encontrado aunque el archivo siga en la raíz.
+
+La reserva bloquea nuevas creaciones con la misma clave. Ausencia, conflicto y búsquedas ambiguas requieren revisión manual. No borres una reserva solo porque una búsqueda no devolvió resultados. Los índices de Drive pueden tardar en reflejar una creación y la visibilidad depende de la identidad ejecutora. Las creaciones de versiones anteriores pueden carecer de registro. ScriptProperties tiene capacidad finita: cualquier archivado debe conservar las claves activas y la evidencia antes de liberar espacio. La operación y el registro viven en servicios distintos y no forman una transacción.
