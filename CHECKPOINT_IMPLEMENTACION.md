@@ -3,19 +3,24 @@
 ## Estado vigente
 
 - **Corte:** 10 de diciembre de 2026, Ciudad de México. Identificador AAOS-CTX 2026-12-10.1.
-- **Objetivo actual:** mantener la memoria contextual publicada y preparar el acceso mínimo del nuevo tramo A01/A02. Recuperación compartida comprobada.
-- **Revisión Git de implementación:** fe6ee96 para el plan de acceso y 8f83b0f para la consolidación local. Cierre del piloto anterior c780e43. La revisión del checkpoint se resuelve con git log -1 -- CHECKPOINT_IMPLEMENTACION.md.
+- **Objetivo actual:** obtener autorización agrupada para retomar las partes fallidas de A01/A02 con extractos acotados y rangos exactos. Recuperación contextual compartida comprobada.
+- **Revisión Git de implementación:** 2a12bef para la publicación y recuperación, fe6ee96 para el plan de acceso y 8f83b0f para la consolidación local. Cierre del piloto anterior c780e43. La revisión del checkpoint se resuelve con git log -1 -- CHECKPOINT_IMPLEMENTACION.md.
 - **Revisión desplegada registrada:** Apps Script d149862 más Gpt02Window.gs de 30a6e09. Inventario actual de sandbox verificado en lectura con cero activadores.
 - **Graphify:** 0.9.129 verificado. Grafo técnico original separado. El contexto usa Graphify como apoyo y conserva sus fuentes.
 - **Memoria contextual canónica:** C:/Users/there/Documents/Codex/Alexander-Agent-OS/memoria-contextual/2026-12-10.1. 164 nodos, 217 relaciones. SHA-256 de graph.json 96B53343F8D98D2CA2A1FCEAF00C6D47E6C1A3145D948F26DE9DD55F570D1793. Abrir MANIFEST.json y CONTEXT_BOOTSTRAP.md antes de usar.
 - **Memoria remota autorizada:** carpeta privada de memoria técnica 1Q04AANctpCQ4VdFU_BnCYDyTn1dVx4-m, revisión AAOS-TECH-SNAPSHOT 2026-12-09.1. Extracto contextual saneado 2026-12-10.1 publicado con autorización en 19uv5vPZjIcer6USd-g_kAMH-VrJNFP9I. Documento 1PTsnvDyEAoVv53u6oe4k9-YMnckxehP4tw7qkWb7Mns. Drive confirmó permisos de propietario únicamente en la carpeta padre, subcarpeta y archivo. Las cinco consultas de recuperación pasaron en cada Project.
 - **Proveedores:** ChatGPT Project por Composio y Claude Project por conectores oficiales demostrados en sus alcances previos. Ambos Projects recuperaron la misma revisión contextual mediante Composio en chats nuevos. Claude eligió Composio en esta prueba; su conector nativo no se usó para este documento. Work y Gemini/Antigravity sin prueba nueva.
-- **Agentes profesionales:** A01 metadatos y criterios provisionales. A02 cinco vacantes en el piloto previo, relevo final detenido. Nuevo plan de lectura acotada disponible en docs/projects/CONTINUIDAD_MEMORIA_Y_PREFLIGHT.md. No se reejecutó el piloto.
-- **Última tarea completada:** publicación privada del extracto contextual y recuperación 5/5 por Project. La consolidación local conserva el manifiesto de 11 archivos y 64 referencias. AAOS-MEM-CTX-01 DONE y AAOS-GPT-02 PASS y CLOSED, EX-60c6bad1 SUCCESS/VERIFIED, relectura por celdas.
-- **Bloqueos:** visor local bloqueado por política del navegador autorizado. Siguen pendientes los extractos profesionales acotados y eventual repetición de las partes fallidas del piloto. No hay nuevos activadores ni escrituras productivas.
-- **Siguiente acción exacta:** preparar los extractos profesionales de fuentes expresamente autorizadas y revisar el preflight A01/A02 antes de solicitar una nueva ejecución parcial.
+- **Agentes profesionales:** A01 metadatos y criterios provisionales. A02 cinco vacantes en el piloto previo, relevo final detenido. Cuatro extractos locales preparados. Tres encabezados vigentes y 16 rangos A02 generados. Solo se leyó fila 1. No se reejecutó el piloto.
+- **Última tarea completada:** preparación de cuatro extractos, verificación de encabezados y matriz de autorización A01/A02. Publicación privada y recuperación 5/5 por Project aprobadas. La consolidación local conserva el manifiesto de 11 archivos y 64 referencias. AAOS-MEM-CTX-01 DONE y AAOS-GPT-02 PASS y CLOSED, EX-60c6bad1 SUCCESS/VERIFIED, relectura por celdas.
+- **Bloqueos:** visor local bloqueado por política del navegador autorizado. El contenido por sección de ESTADO_ACTUAL y PROTOCOLO_OPERATIVO sigue sin confirmarse. Falta aprobación de la continuación parcial y verificación de alcance del conector A02 en su sesión. No hay nuevos activadores ni escrituras productivas.
+- **Siguiente acción exacta:** revisar EXTRACTOS_ACOTADOS_A01.md y aprobar AUTORIZACION_AGRUPADA_A01_A02.md en outputs. Luego verificar el alcance efectivo del conector antes de leer filas de datos.
 
 ## Historial
+
+### Preflight profesional y extractos A01 · 10 de diciembre de 2026
+
+Preparados los extractos locales de perfil, objetivos, estado y protocolo con fuentes derivadas ya autorizadas y referencias operativas versionadas. ESTADO_ACTUAL y PROTOCOLO_OPERATIVO quedan sin verificación de contenido por secciones. Se leyeron exclusivamente los encabezados Vacantes A1:U1, Bitácora de búsqueda A1:H1 y Postulaciones A1:I1 mediante dos consultas Composio. El generador produjo 9, 5 y 2 rangos de una columna que coinciden con los encabezados. Las ventanas de filas se basan en el corte anterior. Sin lectura de filas de datos, reejecución del piloto, publicación nueva ni cambios productivos. Entregables EXTRACTOS_ACOTADOS_A01.md y AUTORIZACION_AGRUPADA_A01_A02.md en outputs.
+
 
 ### Publicación y recuperación contextual privada · 10 de diciembre de 2026
 
