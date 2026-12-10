@@ -3,19 +3,35 @@
 ## Estado vigente
 
 - **Corte:** 10 de diciembre de 2026, Ciudad de México. Identificador AAOS-CTX 2026-12-10.1.
-- **Objetivo actual:** verificar recuperación contextual compartida y autorizar el acceso mínimo del nuevo tramo A01/A02.
-- **Revisión Git de implementación:** fe6ee96. Cierre del piloto anterior c780e43. La revisión del checkpoint se resuelve con git log -1 -- CHECKPOINT_IMPLEMENTACION.md.
+- **Objetivo actual:** mantener la memoria contextual publicada y preparar el acceso mínimo del nuevo tramo A01/A02. Recuperación compartida comprobada.
+- **Revisión Git de implementación:** fe6ee96 para el plan de acceso y 8f83b0f para la consolidación local. Cierre del piloto anterior c780e43. La revisión del checkpoint se resuelve con git log -1 -- CHECKPOINT_IMPLEMENTACION.md.
 - **Revisión desplegada registrada:** Apps Script d149862 más Gpt02Window.gs de 30a6e09. Inventario actual de sandbox verificado en lectura con cero activadores.
 - **Graphify:** 0.9.129 verificado. Grafo técnico original separado. El contexto usa Graphify como apoyo y conserva sus fuentes.
 - **Memoria contextual canónica:** C:/Users/there/Documents/Codex/Alexander-Agent-OS/memoria-contextual/2026-12-10.1. 164 nodos, 217 relaciones. SHA-256 de graph.json 96B53343F8D98D2CA2A1FCEAF00C6D47E6C1A3145D948F26DE9DD55F570D1793. Abrir MANIFEST.json y CONTEXT_BOOTSTRAP.md antes de usar.
-- **Memoria remota autorizada:** carpeta privada de memoria técnica 1Q04AANctpCQ4VdFU_BnCYDyTn1dVx4-m, revisión AAOS-TECH-SNAPSHOT 2026-12-09.1. Publicación contextual pendiente de autorización separada.
-- **Proveedores:** ChatGPT Project por Composio y Claude Project por conectores oficiales demostrados en sus alcances previos. Recuperación de la misma revisión contextual pendiente. Work y Gemini/Antigravity sin prueba nueva.
+- **Memoria remota autorizada:** carpeta privada de memoria técnica 1Q04AANctpCQ4VdFU_BnCYDyTn1dVx4-m, revisión AAOS-TECH-SNAPSHOT 2026-12-09.1. Extracto contextual saneado 2026-12-10.1 publicado con autorización en 19uv5vPZjIcer6USd-g_kAMH-VrJNFP9I. Documento 1PTsnvDyEAoVv53u6oe4k9-YMnckxehP4tw7qkWb7Mns. Drive confirmó permisos de propietario únicamente en la carpeta padre, subcarpeta y archivo. Las cinco consultas de recuperación pasaron en cada Project.
+- **Proveedores:** ChatGPT Project por Composio y Claude Project por conectores oficiales demostrados en sus alcances previos. Ambos Projects recuperaron la misma revisión contextual mediante Composio en chats nuevos. Claude eligió Composio en esta prueba; su conector nativo no se usó para este documento. Work y Gemini/Antigravity sin prueba nueva.
 - **Agentes profesionales:** A01 metadatos y criterios provisionales. A02 cinco vacantes en el piloto previo, relevo final detenido. Nuevo plan de lectura acotada disponible en docs/projects/CONTINUIDAD_MEMORIA_Y_PREFLIGHT.md. No se reejecutó el piloto.
-- **Última tarea completada:** consolidación local reproducible, MANIFEST de 11 archivos y AFIRMACIONES con 64 referencias. AAOS-MEM-CTX-01 DONE y AAOS-GPT-02 PASS y CLOSED, EX-60c6bad1 SUCCESS/VERIFIED, relectura por celdas.
-- **Bloqueos:** visor local bloqueado por política del navegador autorizado. Falta la aprobación de publicación contextual, extractos acotados y eventual repetición de las partes fallidas del piloto. No hay nuevos activadores ni escrituras productivas.
-- **Siguiente acción exacta:** revisar INFORME_CONSOLIDACION_MEMORIA_Y_CONTINUIDAD.md y aprobar el destino, contenido saneado y lectores de la representación privada. Tras verificar permisos, publicar la copia aprobada y ejecutar las cinco consultas en cada Project.
+- **Última tarea completada:** publicación privada del extracto contextual y recuperación 5/5 por Project. La consolidación local conserva el manifiesto de 11 archivos y 64 referencias. AAOS-MEM-CTX-01 DONE y AAOS-GPT-02 PASS y CLOSED, EX-60c6bad1 SUCCESS/VERIFIED, relectura por celdas.
+- **Bloqueos:** visor local bloqueado por política del navegador autorizado. Siguen pendientes los extractos profesionales acotados y eventual repetición de las partes fallidas del piloto. No hay nuevos activadores ni escrituras productivas.
+- **Siguiente acción exacta:** preparar los extractos profesionales de fuentes expresamente autorizadas y revisar el preflight A01/A02 antes de solicitar una nueva ejecución parcial.
 
 ## Historial
+
+### Publicación y recuperación contextual privada · 10 de diciembre de 2026
+
+Se publicó un Google Doc nativo con extracto saneado, manifiesto de referencia y guía de arranque. El SHA indicado en el documento corresponde al grafo fuente local. La representación remota excluye los archivos crudos y el visor. Drive confirmó que la carpeta padre, la subcarpeta y el documento tienen únicamente el permiso de propietario, y que el archivo está dentro de la subcarpeta indicada. Sin cambios de compartición.
+
+| Prueba | Dictamen | Evidencia |
+| --- | --- | --- |
+| MEM-CTX-07 | PASS, 5/5 | ChatGPT Project, chat nuevo. GOOGLEDOCS_GET_DOCUMENT_PLAINTEXT vía Composio, log_Tw2_xhDOWj4f. |
+| MEM-CTX-08 | PASS, 5/5 | Claude Project, chat nuevo. UI «Usó Composio» y GOOGLEDOCS_GET_DOCUMENT_PLAINTEXT. |
+| MEM-CTX-09 | PASS | Mismo documento por ID, revisión AAOS-CTX 2026-12-10.1 y sello CTX-1210-1 / ZAFIRO-27 que no figuraba en la consulta. |
+| MEM-CTX-10 | PASS en Projects | Ambos chats nuevos recuperaron por ID sin recibir las respuestas; cero traslados manuales por Alexander. No se verificó Work local. |
+
+Ambos citaron TRAY-01 y la procedencia de Tectra, CREA-01 y los límites de RVFLW, TRAY-02 con julio de 2026 como reporte y fecha definitiva abierta, y OBJ-01 con España como objetivo declarado y calendario sin confirmar. La evidencia acredita recuperación del extracto, sin lectura directa de originales ni ejecución nativa de Graphify.
+
+[Subcarpeta privada](https://drive.google.com/drive/folders/19uv5vPZjIcer6USd-g_kAMH-VrJNFP9I) · [Documento contextual](https://docs.google.com/document/d/1PTsnvDyEAoVv53u6oe4k9-YMnckxehP4tw7qkWb7Mns/edit) · [ChatGPT](https://chatgpt.com/g/g-p-6b19d389523081919437da7291ad512f-alexander-os-direccion-y-creacion/c/6b1ad493-9840-83e8-abd6-0999017c91fc) · [Claude](https://claude.ai/chat/af518116-1426-4f86-9ba2-a032990a187e)
+
 
 ### Consolidación contextual del 10 de diciembre de 2026
 
