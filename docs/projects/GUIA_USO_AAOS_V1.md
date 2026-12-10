@@ -9,3 +9,5 @@
 **Decide en el briefing.** Aprueba por escrito la operación, el destino y el alcance concretos. Las postulaciones, contactos, escrituras productivas y cambios de permisos requieren autorización específica. La memoria compartida está disponible en el extracto privado. [Memoria y arranque](https://docs.google.com/document/d/1PTsnvDyEAoVv53u6oe4k9-YMnckxehP4tw7qkWb7Mns/edit)
 
 **Pausa.** En un chat en curso usa **Detener** y deja asentado el alcance de la pausa en Operaciones. Si se autorizan horarios, desactiva sus interruptores en **Claude → Programadas** y verifica que no figuren futuras ejecuciones. Si hay un ciclo de Apps Script autorizado, el operador usa el control existente `SYSTEM_PAUSED=TRUE` y revisa ejecuciones y activadores. Para tareas ya iniciadas, revisa bitácora y efectos antes de reintentar. V1.0 arranca bajo demanda y la programación productiva está pendiente.
+
+**Consulta de grafo.** En Codex, pide «consulta el grafo AAOS sobre …» o ejecuta python tools/aaos_graph.py query "Tectra". Los Projects usan la política común y el extracto aprobado. El índice dinámico remoto está pendiente de publicación autorizada.

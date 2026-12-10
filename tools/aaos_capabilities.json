@@ -1,0 +1,37 @@
+{
+  "revision": "AAOS-ROUTE-1",
+  "agentes": {
+    "A01": {"proveedor":"Claude","rol":"Chief of Staff","herramientas":["Composio Google Docs","Sheets autorizado"],"entregables":["briefing","tarea estructurada"]},
+    "A02": {"proveedor":"Claude","rol":"Career Agent","herramientas":["Composio Google Sheets","fuentes oficiales autorizadas"],"entregables":["fichas de oportunidades"]},
+    "A03": {"proveedor":"Claude","rol":"Business Development","herramientas":["Composio Google Docs","fuentes oficiales autorizadas"],"entregables":["propuesta comercial"]},
+    "A04": {"proveedor":"ChatGPT","rol":"Learning Agent","herramientas":["respuesta del Project","extracto contextual autorizado"],"entregables":["sesión de estudio"]},
+    "A05": {"proveedor":"Codex","rol":"Project and Technical Agent","herramientas":["repositorio local","pruebas locales"],"entregables":["código","documentación"]},
+    "QA": {"proveedor":"ChatGPT","rol":"QA transversal","herramientas":["criterios y evidencias permitidos"],"entregables":["validación independiente"]}
+  },
+  "capacidad_agente": {"responder":"A01","contexto":"A01","aprendizaje":"A04","creacion":"A05","codigo":"A05","entregable":"A01","investigacion":"A03","carrera":"A02","negocio":"A03","operacion":"A01","decision":"A01","memoria":"A01","estado":"A01","aprobacion":"QA"},
+  "intenciones": {
+    "APROBACION":{"indicadores":["aprueba","autoriza","aprobación"],"capacidad":"aprobacion","contexto":false,"delegable":false,"aprobacion":true,"accion":"Verificar el alcance con el titular."},
+    "ESTADO":{"indicadores":["estado de","estado operativo","estado de una tarea","recibo"],"capacidad":"estado","contexto":false,"delegable":false,"aprobacion":false,"accion":"Leer únicamente el identificador autorizado en la fuente de estado."},
+    "OPERACION":{"indicadores":["registra una tarea","registra tarea","crea una tarea","delega","asigna"],"capacidad":"operacion","contexto":true,"delegable":true,"aprobacion":true,"accion":"Preparar tarea y validar identidad, destino, aprobación, QA, pausa e idempotencia en fuentes operativas."},
+    "MEMORIA":{"indicadores":["memoria","contradicción","rvflw","nike","tectra","objetivo asociado"],"capacidad":"memoria","contexto":true,"delegable":false,"aprobacion":false,"accion":"Consultar relaciones y citar evidencia y vigencia."},
+    "APRENDIZAJE":{"indicadores":["explícame","enséñame","estudiar","aprende","aprender"],"capacidad":"aprendizaje","contexto":true,"delegable":false,"aprobacion":false,"accion":"Responder con práctica contextual si hay evidencia."},
+    "CODIGO":{"indicadores":["código","python","programa","implementa"],"capacidad":"codigo","contexto":false,"delegable":false,"aprobacion":false,"accion":"Generar código y verificarlo localmente si corresponde."},
+    "ENTREGABLE":{"indicadores":["entregable","briefing","informe"],"capacidad":"entregable","contexto":false,"delegable":false,"aprobacion":false,"accion":"Preparar resultado concreto dentro de la superficie."},
+    "DECISION":{"indicadores":["decide","decisión","prioriza","prioridades"],"capacidad":"decision","contexto":true,"delegable":false,"aprobacion":false,"accion":"Comparar evidencia, límites y opciones."},
+    "INVESTIGACION":{"indicadores":["investiga","busca","fuentes"],"capacidad":"investigacion","contexto":false,"delegable":false,"aprobacion":false,"accion":"Proponer investigación no operativa dentro del alcance."},
+    "CREACION":{"indicadores":["crea","diseña","prototipo"],"capacidad":"creacion","contexto":false,"delegable":false,"aprobacion":false,"accion":"Producir un borrador o prototipo."},
+    "CONSULTA_CONTEXTUAL":{"indicadores":["mi experiencia","tengo relacionada","mis objetivos","mi perfil","dashboards"],"capacidad":"contexto","contexto":true,"delegable":false,"aprobacion":false,"accion":"Recuperar contexto y responder con sus fuentes."},
+    "CONSULTA_SIMPLE":{"indicadores":[],"capacidad":"responder","contexto":false,"delegable":false,"aprobacion":false,"accion":"Responder directamente sin recuperar memoria."}
+  },
+  "fuentes": {
+    "contexto":{"proveedor":"Google Docs","uso":"conocimiento autorizado"},
+    "estado":{"proveedor":"Google Sheets","uso":"fuente operativa"},
+    "ejecucion":{"proveedor":"Apps Script","uso":"dispatcher autorizado"},
+    "grafo":{"proveedor":"Graphify","uso":"relaciones, procedencia y vigencia"}
+  },
+  "restricciones": {
+    "autoridad":"Los permisos y la disponibilidad se cotejan en vivo; este índice nunca autoriza operaciones.",
+    "escrituras":"Todo registro requiere el canal, aprobación e idempotencia definidos en el protocolo existente.",
+    "modelos":"La disponibilidad de modelos depende de cada sesión. Selección de modelo fuera de esta política."
+  }
+}
