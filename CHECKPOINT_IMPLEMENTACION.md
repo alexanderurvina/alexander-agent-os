@@ -3,19 +3,23 @@
 ## Estado vigente
 
 - **Fecha:** 9 de diciembre de 2026, Ciudad de México.
-- **Objetivo actual:** preparar el piloto profesional de lectura A01 Chief of Staff y A02 Career Agent. Ensayo autónomo AAOS-GPT-02 cerrado con PASS.
-- **Revisión Git:** 3a6b85a, protocolo del piloto A01/A02; temporizador AAOS-GPT-02 en 30a6e09; base de proveedores 6061c9c. Graphify integrado en d9367d9.
+- **Objetivo actual:** obtener aprobación agrupada para una ejecución supervisada de lectura A01 Chief of Staff y A02 Career Agent. AAOS-GPT-02 permanece PASS y CLOSED.
+- **Revisión Git:** 4a50102, cierre del ensayo autónomo; 3a6b85a, protocolo base del piloto A01/A02; temporizador AAOS-GPT-02 en 30a6e09; base de proveedores 6061c9c. Graphify integrado en d9367d9.
 - **Revisión desplegada:** Apps Script d149862 más Gpt02Window.gs de 30a6e09 en un archivo separado, cotejado tras recargar. Cero activadores confirmados al cierre. Código.gs conserva el respaldo estable.
 - **Graphify:** 0.9.129 local, consultable, complementario.
 - **Memoria:** AAOS-TECH-SNAPSHOT 2026-12-09.1, con originales en la carpeta privada 1Q04AANctpCQ4VdFU_BnCYDyTn1dVx4-m. Representación nativa 15Fpm92cnALpJyWq-PyzG0GwMBn6huzvr5HCqjEY16Xk; MEM-10 privado separado y sin alterar el manifiesto.
 - **Projects:** ChatGPT Alexander OS — Dirección y Creación y Claude Alexander OS — Operaciones, privados, creados e instrucciones cotejadas. ChatGPT tiene referencia de texto; Claude tiene el Doc compatible vinculado. Los dos leyeron originales mediante sus conectores de chat.
 - **Proveedores:** ChatGPT Projects por Composio, lectura y escritura sandbox demostradas; complemento nativo desconectado. Claude Projects con recuperación y test CHIEF-01 aprobados; integración autónoma AAOS-CLAUDE-02 previamente aprobada. Gemini/Antigravity con protocolo preparado; Gemini Apps pendiente de conectar aplicaciones, CLI/IDE sin ensayo.
-- **Última tarea completada:** AAOS-GPT-02, relevo ChatGPT → Claude → Apps Script y recuperación por ChatGPT, PASS.
+- **Última fase completada:** preparación de la matriz de autorización A01/A02. Último ensayo ejecutado AAOS-GPT-02, PASS y CLOSED.
 - **Pruebas aprobadas:** PROJECT-GPT, PROJECT-CLAUDE, MEM-01 a MEM-10 dentro de sus alcances, GRAPHIFY, AAOS-GPT-01, CHIEF-01 de lectura, AAOS-GPT-02. En este corte pasaron 20 pruebas Node y 7 Python. MEM-11 sigue parcial.
-- **Bloqueos activos:** Sin bloqueos del ensayo. Work y Tasks siguen fuera del alcance verificado como canales de escritura. El piloto profesional requiere autorización agrupada antes de operar con datos reales.
-- **Siguiente acción exacta:** aprobar las fuentes, los accesos de lectura y el destino privado del briefing del piloto en docs/projects/PILOTO_A01_A02.md. Arquitectura congelada tras PASS; sin producción ni programación activa del ensayo.
+- **Bloqueos activos:** Sin bloqueos del ensayo. Work y Tasks siguen fuera del alcance verificado como canales de escritura. Pendiente aprobación agrupada de fuentes, cuentas y conectores, relevo supervisado y destino privado. Visibilidad por ID y alcance efectivo pendientes de cotejo posterior a la aprobación.
+- **Siguiente acción exacta:** revisar y aprobar REPORTE_PREPARACION_PILOTO_A01_A02.md en outputs. Solo después, verificar cuentas y lectura por fuente y abrir la ejecución supervisada. Arquitectura congelada.
 
 ## Historial
+
+### Piloto A01/A02 · autorización preparada
+
+Se recuperó el protocolo de 3a6b85a y se preparó la matriz con seis originales, alcance de lectura, exclusiones, QA, detención y briefing local privado. SEGUIMIENTO_VACANTES conserva descubrimiento y bitácora, y Radar de Empleo · Postulaciones conserva el historial de candidaturas. Se verificaron las rutas locales para Work y se consultó la documentación del acceso a carpetas. Esta fase fue documental y no repitió ensayos, abrió originales profesionales, activó programación ni modificó producción, accesos o arquitectura. El último inventario de activadores en el cierre del ensayo fue cero.
 
 ### AAOS-GPT-02 · dictamen PASS
 
