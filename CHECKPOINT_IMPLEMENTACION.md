@@ -3,19 +3,27 @@
 ## Estado vigente
 
 - **Fecha:** 9 de diciembre de 2026, Ciudad de México.
-- **Objetivo actual:** obtener aprobación agrupada para una ejecución supervisada de lectura A01 Chief of Staff y A02 Career Agent. AAOS-GPT-02 permanece PASS y CLOSED.
-- **Revisión Git:** 4a50102, cierre del ensayo autónomo; 3a6b85a, protocolo base del piloto A01/A02; temporizador AAOS-GPT-02 en 30a6e09; base de proveedores 6061c9c. Graphify integrado en d9367d9.
+- **Objetivo actual:** revisar el briefing del piloto supervisado A01/A02, cerrado con resultado parcial. AAOS-GPT-02 permanece PASS y CLOSED.
+- **Revisión Git:** 5219e81, matriz del piloto; 4a50102, cierre del ensayo autónomo; 3a6b85a, protocolo base del piloto A01/A02; temporizador AAOS-GPT-02 en 30a6e09; base de proveedores 6061c9c. Graphify integrado en d9367d9.
 - **Revisión desplegada:** Apps Script d149862 más Gpt02Window.gs de 30a6e09 en un archivo separado, cotejado tras recargar. Cero activadores confirmados al cierre. Código.gs conserva el respaldo estable.
 - **Graphify:** 0.9.129 local, consultable, complementario.
 - **Memoria:** AAOS-TECH-SNAPSHOT 2026-12-09.1, con originales en la carpeta privada 1Q04AANctpCQ4VdFU_BnCYDyTn1dVx4-m. Representación nativa 15Fpm92cnALpJyWq-PyzG0GwMBn6huzvr5HCqjEY16Xk; MEM-10 privado separado y sin alterar el manifiesto.
 - **Projects:** ChatGPT Alexander OS — Dirección y Creación y Claude Alexander OS — Operaciones, privados, creados e instrucciones cotejadas. ChatGPT tiene referencia de texto; Claude tiene el Doc compatible vinculado. Los dos leyeron originales mediante sus conectores de chat.
 - **Proveedores:** ChatGPT Projects por Composio, lectura y escritura sandbox demostradas; complemento nativo desconectado. Claude Projects con recuperación y test CHIEF-01 aprobados; integración autónoma AAOS-CLAUDE-02 previamente aprobada. Gemini/Antigravity con protocolo preparado; Gemini Apps pendiente de conectar aplicaciones, CLI/IDE sin ensayo.
-- **Última fase completada:** preparación de la matriz de autorización A01/A02. Último ensayo ejecutado AAOS-GPT-02, PASS y CLOSED.
+- **Última fase completada:** piloto A01/A02 ejecutado parcialmente y briefing local preparado. Último ensayo ejecutado AAOS-GPT-02, PASS y CLOSED.
 - **Pruebas aprobadas:** PROJECT-GPT, PROJECT-CLAUDE, MEM-01 a MEM-10 dentro de sus alcances, GRAPHIFY, AAOS-GPT-01, CHIEF-01 de lectura, AAOS-GPT-02. En este corte pasaron 20 pruebas Node y 7 Python. MEM-11 sigue parcial.
-- **Bloqueos activos:** Sin bloqueos del ensayo. Work y Tasks siguen fuera del alcance verificado como canales de escritura. Pendiente aprobación agrupada de fuentes, cuentas y conectores, relevo supervisado y destino privado. Visibilidad por ID y alcance efectivo pendientes de cotejo posterior a la aprobación.
-- **Siguiente acción exacta:** revisar y aprobar REPORTE_PREPARACION_PILOTO_A01_A02.md en outputs. Solo después, verificar cuentas y lectura por fuente y abrir la ejecución supervisada. Arquitectura congelada.
+- **Bloqueos activos:** Sin bloqueos del ensayo. Work y Tasks siguen fuera del alcance verificado como canales de escritura. Lectura selectiva de Docs no disponible. A02 evaluó cinco vacantes, pero leyó campos de texto libre fuera de la selección pertinente y encontró referencias de correo en la columna de enlaces. Relevo final a A01 detenido.
+- **Siguiente acción exacta:** revisar BRIEFING_PILOTO_A01_A02.md en outputs. Para una ejecución futura, decidir sobre extractos documentales acotados y definir campos de cotejo sin referencias de correo.
 
 ## Historial
+
+### Piloto A01/A02 · ejecución parcial y cierre
+
+Se realizó la única ejecución supervisada autorizada en los dos Projects. A01 verificó metadatos y emitió criterios provisionales. A02 confirmó cuatro IDs, evaluó cinco vacantes registradas en S5 y cotejó S6. Detectó referencias a hilos de correo en el campo de enlaces y usó un rango de Vacantes que incluyó campos de texto libre fuera de la selección pertinente. Se suspendió el relevo final a A01. Codex guardó un briefing local con datos permitidos, la trazabilidad y el control de detención. Sin escrituras en producción, cambios de permisos, activaciones ni contacto externo. AAOS-GPT-02 sigue PASS y CLOSED.
+
+### Piloto A01/A02 · apertura supervisada
+
+Aprobación agrupada recibida. A01 comprobó metadatos de S1–S3 mediante Composio (log_GdvR3EU70qCt). La búsqueda de lectura selectiva (log_xcNTd9IAX6By) no ofreció una herramienta adecuada. La cobertura documental de A01 es 0/3 y sus criterios de relevo se limitan a la instrucción del titular. A02 inició la comprobación de fuentes por ID.
 
 ### Piloto A01/A02 · autorización preparada
 
