@@ -2,19 +2,25 @@
 
 ## Estado vigente
 
-- **Corte:** 10 de diciembre de 2026, Ciudad de México. AAOS V1.0 bajo demanda.
-- **Objetivo actual:** usar los dos Projects configurados. La programación productiva inicial queda pendiente de aprobación agrupada.
-- **Revisión Git de implementación:** 987e605 para A05, guía de uso y puesta en marcha; 5d8571b para continuación A01/A02; 2a12bef para publicación y recuperación contextual. La revisión del archivo se obtiene con git log -1 -- CHECKPOINT_IMPLEMENTACION.md.
-- **Revisión desplegada registrada:** Apps Script d149862 más Gpt02Window.gs de 30a6e09 en sandbox. Sin cambios de código, propiedades, permisos o disparadores en esta fase. El último inventario de sandbox verificado fue cero.
-- **Memoria:** AAOS-CTX 2026-12-10.1, 164 nodos y 217 relaciones. Grafo local SHA-256 96B53343F8D98D2CA2A1FCEAF00C6D47E6C1A3145D948F26DE9DD55F570D1793. Ubicación C:/Users/there/Documents/Codex/Alexander-Agent-OS/memoria-contextual/2026-12-10.1. Graphify 0.9.129 auxiliar. Extracto, manifiesto y arranque privados en https://docs.google.com/document/d/1PTsnvDyEAoVv53u6oe4k9-YMnckxehP4tw7qkWb7Mns/edit. Recuperación 5/5 previa en ambos Projects por Composio.
-- **Roles configurados:** Claude Operaciones A01/A02/A03; ChatGPT Dirección y Creación A04 y QA transversal; Codex A05 bajo demanda mediante AGENTS.md. Antigravity complementario. Instrucciones de ambos Projects guardadas y cotejadas al reabrir.
-- **Orquestación y seguridad:** AAOS-GPT-02 PASS y CLOSED, EX-60c6bad1. Reutilizar COLA_TAREAS, COLA_ESCRITURA, REGISTRO_EJECUCIONES, buzones y controles existentes en su alcance autorizado. El dispatcher permanece aislado en sandbox. Ninguna escritura productiva autorizada.
-- **Programaciones:** cinco horarios propuestos, cero activados por esta fase. Claude Programadas no mostró una programación AAOS activa en el inventario visible. Una ejecución anterior acreditó el programador en nube para un ensayo puntual. Capacidades, identidad y permisos de cada horario productivo todavía requieren preflight tras aprobarlo. A05 bajo demanda.
-- **Última tarea completada:** configuración V1.0 para uso interactivo, guía y autorización agrupada. Piloto supervisado A01/A02 aceptado como completado.
-- **Bloqueos para operación programada:** aprobación agrupada pendiente, comprobación de capacidades en las ejecuciones recurrentes y falta de autorización para destinos o dispatcher productivo. El visor HTML queda como mantenimiento posterior.
-- **Siguiente acción exacta:** abrir Dirección y Creación para estudiar, crear o revisar, y Operaciones para solicitar tareas o briefing. Para ejecutar horarios, aprobar el alcance único en docs/projects/PUESTA_EN_MARCHA_AAOS_V1.md. Activar únicamente los horarios que pasen preflight.
+- **Corte:** 10 de diciembre de 2026, Ciudad de México. AAOS V1.0 interactivo con recuperación local. Cierre ampliado de orquestación pendiente.
+- **Objetivo actual:** probar la invocación desde OpenClaw y habilitar, tras aprobación, consulta estructurada privada en los dos Projects y los horarios productivos aprobados.
+- **Revisión Git de implementación:** fc7561e para consulta, enrutamiento y transporte local; 5b88bef para cierre interactivo. La revisión del checkpoint se obtiene con git log -1 -- CHECKPOINT_IMPLEMENTACION.md.
+- **Grafo:** Graphify 0.9.129, query/path/explain comprobados. AAOS-CTX 2026-12-10.1 conserva 164 nodos y 217 relaciones. SHA-256 de graph.json 96B53343F8D98D2CA2A1FCEAF00C6D47E6C1A3145D948F26DE9DD55F570D1793. Ubicación C:/Users/there/Documents/Codex/Alexander-Agent-OS/memoria-contextual/2026-12-10.1.
+- **Consulta y rutas:** tools/aaos_graph.py, AAOS-ROUTE-1. Consulta estructurada local basada en Graphify JSON y registro de afirmaciones. Entidades, alias, relaciones, rutas, procedencia y vigencia con límites. Propuesta de delegación sin escritura. Pruebas 10/10 de clasificación y selección, más ruta Tectra → Excel y stdio de solo lectura.
+- **OpenClaw:** 2026.12.7 instalado en C:/Users/there/Documents/Codex/Alexander-Agent-OS/openclaw-runtime. Configuración local aislada y aaos-graph visible en mcp list. El sondeo de OpenClaw falló al crear su bloqueo local en AppData y el permiso solicitado no fue concedido. Endpoint propio probado por separado. Turno con modelo y cuenta sin probar. Sin servicio ni servidor HTTP iniciado.
+- **Projects y memoria remota:** instrucciones AAOS-ROUTE-1 guardadas y verificadas en ChatGPT y Claude. Recuperación del extracto documental privado previamente verificada. Consulta dinámica remota pendiente de publicar el índice candidato de 4 entidades, 7 relaciones y 12 reglas. No depende de un MCP local en su diseño.
+- **Agentes:** A01/A02/A03 en Claude, A04 y QA en ChatGPT, A05 bajo demanda en Codex. Cinco horarios productivos preparados y sin activar. Mantener aprobaciones, pausa y revisión de herramientas en sus fuentes operativas.
+- **Apps Script:** d149862 más Gpt02Window.gs de 30a6e09 registrado en sandbox. AAOS-GPT-02 PASS y CLOSED, EX-60c6bad1. Sin cambios de dispatcher, propiedades, colas, buzones o disparadores en esta fase.
+- **Última tarea completada:** recuperación local selectiva, enrutamiento, endpoint stdio y política común de Projects. Grafo canónico y memorias remotas preservados.
+- **Pendientes de cierre:** bloqueo local de OpenClaw, autenticación oficial aislada para un turno sintético, publicación privada del índice, verificación remota dinámica y aprobación de horarios. La publicación técnica anterior no autoriza esta representación nueva.
+- **Siguiente acción exacta:** aprobar en bloque la publicación del índice candidato en la subcarpeta privada existente, el acceso de los Projects por Composio en lectura y los horarios del plan previo. Habilitar el bloqueo local de OpenClaw y confirmar autenticación aislada con la suscripción existente antes de probar un turno con evidencia.
 
 ## Historial
+
+### Orquestación guiada por grafo · 10 de diciembre de 2026
+
+Comprobados Graphify CLI y compatibilidad estructural con el JSON contextual. MCP nativo de Graphify reportó falta de dependencia mcp. El endpoint AAOS de solo lectura pasó inicialización, catálogo y consulta en stdio sin levantar red. Enrutador local pasó diez pruebas sintéticas, incluida tarea A03 propuesta sin escribir y rechazo de revisión anterior. OpenClaw instalado oficialmente y registro de servidor leído. Falló el sondeo por permisos de su bloqueo estatal local. Se actualizaron instrucciones de ambos Projects. El índice candidato no se publicó y no se activó ninguna programación. Sin investigación de vacantes, clientes o ejecución profesional.
+
 
 ### Cierre V1.0 bajo demanda · 10 de diciembre de 2026
 
