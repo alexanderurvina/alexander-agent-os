@@ -2,20 +2,25 @@
 
 ## Estado vigente
 
-- **Fecha:** 9 de diciembre de 2026, Ciudad de México.
-- **Objetivo actual:** revisar el briefing del piloto supervisado A01/A02, cerrado con resultado parcial. AAOS-GPT-02 permanece PASS y CLOSED.
-- **Revisión Git:** 5219e81, matriz del piloto; 4a50102, cierre del ensayo autónomo; 3a6b85a, protocolo base del piloto A01/A02; temporizador AAOS-GPT-02 en 30a6e09; base de proveedores 6061c9c. Graphify integrado en d9367d9.
-- **Revisión desplegada:** Apps Script d149862 más Gpt02Window.gs de 30a6e09 en un archivo separado, cotejado tras recargar. Cero activadores confirmados al cierre. Código.gs conserva el respaldo estable.
-- **Graphify:** 0.9.129 local, consultable, complementario.
-- **Memoria:** AAOS-TECH-SNAPSHOT 2026-12-09.1, con originales en la carpeta privada 1Q04AANctpCQ4VdFU_BnCYDyTn1dVx4-m. Representación nativa 15Fpm92cnALpJyWq-PyzG0GwMBn6huzvr5HCqjEY16Xk; MEM-10 privado separado y sin alterar el manifiesto.
-- **Projects:** ChatGPT Alexander OS — Dirección y Creación y Claude Alexander OS — Operaciones, privados, creados e instrucciones cotejadas. ChatGPT tiene referencia de texto; Claude tiene el Doc compatible vinculado. Los dos leyeron originales mediante sus conectores de chat.
-- **Proveedores:** ChatGPT Projects por Composio, lectura y escritura sandbox demostradas; complemento nativo desconectado. Claude Projects con recuperación y test CHIEF-01 aprobados; integración autónoma AAOS-CLAUDE-02 previamente aprobada. Gemini/Antigravity con protocolo preparado; Gemini Apps pendiente de conectar aplicaciones, CLI/IDE sin ensayo.
-- **Última fase completada:** piloto A01/A02 ejecutado parcialmente y briefing local preparado. Último ensayo ejecutado AAOS-GPT-02, PASS y CLOSED.
-- **Pruebas aprobadas:** PROJECT-GPT, PROJECT-CLAUDE, MEM-01 a MEM-10 dentro de sus alcances, GRAPHIFY, AAOS-GPT-01, CHIEF-01 de lectura, AAOS-GPT-02. En este corte pasaron 20 pruebas Node y 7 Python. MEM-11 sigue parcial.
-- **Bloqueos activos:** Sin bloqueos del ensayo. Work y Tasks siguen fuera del alcance verificado como canales de escritura. Lectura selectiva de Docs no disponible. A02 evaluó cinco vacantes, pero leyó campos de texto libre fuera de la selección pertinente y encontró referencias de correo en la columna de enlaces. Relevo final a A01 detenido.
-- **Siguiente acción exacta:** revisar BRIEFING_PILOTO_A01_A02.md en outputs. Para una ejecución futura, decidir sobre extractos documentales acotados y definir campos de cotejo sin referencias de correo.
+- **Corte:** 10 de diciembre de 2026, Ciudad de México. Identificador AAOS-CTX 2026-12-10.1.
+- **Objetivo actual:** verificar recuperación contextual compartida y autorizar el acceso mínimo del nuevo tramo A01/A02.
+- **Revisión Git de implementación:** fe6ee96. Cierre del piloto anterior c780e43. La revisión del checkpoint se resuelve con git log -1 -- CHECKPOINT_IMPLEMENTACION.md.
+- **Revisión desplegada registrada:** Apps Script d149862 más Gpt02Window.gs de 30a6e09. Inventario actual de sandbox verificado en lectura con cero activadores.
+- **Graphify:** 0.9.129 verificado. Grafo técnico original separado. El contexto usa Graphify como apoyo y conserva sus fuentes.
+- **Memoria contextual canónica:** C:/Users/there/Documents/Codex/Alexander-Agent-OS/memoria-contextual/2026-12-10.1. 164 nodos, 217 relaciones. SHA-256 de graph.json 96B53343F8D98D2CA2A1FCEAF00C6D47E6C1A3145D948F26DE9DD55F570D1793. Abrir MANIFEST.json y CONTEXT_BOOTSTRAP.md antes de usar.
+- **Memoria remota autorizada:** carpeta privada de memoria técnica 1Q04AANctpCQ4VdFU_BnCYDyTn1dVx4-m, revisión AAOS-TECH-SNAPSHOT 2026-12-09.1. Publicación contextual pendiente de autorización separada.
+- **Proveedores:** ChatGPT Project por Composio y Claude Project por conectores oficiales demostrados en sus alcances previos. Recuperación de la misma revisión contextual pendiente. Work y Gemini/Antigravity sin prueba nueva.
+- **Agentes profesionales:** A01 metadatos y criterios provisionales. A02 cinco vacantes en el piloto previo, relevo final detenido. Nuevo plan de lectura acotada disponible en docs/projects/CONTINUIDAD_MEMORIA_Y_PREFLIGHT.md. No se reejecutó el piloto.
+- **Última tarea completada:** consolidación local reproducible, MANIFEST de 11 archivos y AFIRMACIONES con 64 referencias. AAOS-MEM-CTX-01 DONE y AAOS-GPT-02 PASS y CLOSED, EX-60c6bad1 SUCCESS/VERIFIED, relectura por celdas.
+- **Bloqueos:** visor local bloqueado por política del navegador autorizado. Falta la aprobación de publicación contextual, extractos acotados y eventual repetición de las partes fallidas del piloto. No hay nuevos activadores ni escrituras productivas.
+- **Siguiente acción exacta:** revisar INFORME_CONSOLIDACION_MEMORIA_Y_CONTINUIDAD.md y aprobar el destino, contenido saneado y lectores de la representación privada. Tras verificar permisos, publicar la copia aprobada y ejecutar las cinco consultas en cada Project.
 
 ## Historial
+
+### Consolidación contextual del 10 de diciembre de 2026
+
+Se recuperaron constructor, HTML, JSON y aporte Claude de las sesiones anteriores. Se fijaron dependencias locales, se reprodujeron JSON y HTML con sus huellas originales y se creó el complemento de afirmaciones. Lectura real de seis celdas operativas y comprobación actual de cero activadores. El navegador bloqueó la apertura local del visor. Plan A01 de extractos y generador A02 probados en el alcance documentado. Validación sintética de seis casos. El repositorio conserva la referencia y el corpus permanece privado y local.
+
 
 ### Piloto A01/A02 · ejecución parcial y cierre
 
