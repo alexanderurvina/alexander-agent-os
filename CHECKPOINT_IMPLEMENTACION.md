@@ -2,20 +2,24 @@
 
 ## Estado vigente
 
-- **Corte:** 10 de diciembre de 2026, Ciudad de México. Identificador AAOS-CTX 2026-12-10.1.
-- **Objetivo actual:** revisar el briefing concluido de A01/A02 y decidir una eventual verificación de vigencia y requisitos. Recuperación contextual compartida comprobada.
-- **Revisión Git de implementación:** 679d8d4 para la detención inicial, 60fe744 para el preflight profesional, 2a12bef para la publicación y recuperación, fe6ee96 para el plan de acceso y 8f83b0f para la consolidación local. Cierre del piloto anterior c780e43. La revisión del checkpoint se resuelve con git log -1 -- CHECKPOINT_IMPLEMENTACION.md.
-- **Revisión desplegada registrada:** Apps Script d149862 más Gpt02Window.gs de 30a6e09. Inventario actual de sandbox verificado en lectura con cero activadores.
-- **Graphify:** 0.9.129 verificado. Grafo técnico original separado. El contexto usa Graphify como apoyo y conserva sus fuentes.
-- **Memoria contextual canónica:** C:/Users/there/Documents/Codex/Alexander-Agent-OS/memoria-contextual/2026-12-10.1. 164 nodos, 217 relaciones. SHA-256 de graph.json 96B53343F8D98D2CA2A1FCEAF00C6D47E6C1A3145D948F26DE9DD55F570D1793. Abrir MANIFEST.json y CONTEXT_BOOTSTRAP.md antes de usar.
-- **Memoria remota autorizada:** carpeta privada de memoria técnica 1Q04AANctpCQ4VdFU_BnCYDyTn1dVx4-m, revisión AAOS-TECH-SNAPSHOT 2026-12-09.1. Extracto contextual saneado 2026-12-10.1 publicado con autorización en 19uv5vPZjIcer6USd-g_kAMH-VrJNFP9I. Documento 1PTsnvDyEAoVv53u6oe4k9-YMnckxehP4tw7qkWb7Mns. Drive confirmó permisos de propietario únicamente en la carpeta padre, subcarpeta y archivo. Las cinco consultas de recuperación pasaron en cada Project.
-- **Proveedores:** ChatGPT Project por Composio y Claude Project por conectores oficiales demostrados en sus alcances previos. Ambos Projects recuperaron la misma revisión contextual mediante Composio en chats nuevos. Claude eligió Composio en esta prueba; su conector nativo no se usó para este documento. Work y Gemini/Antigravity sin prueba nueva.
-- **Agentes profesionales:** En la continuación supervisada, A02 recibió el extracto saneado de Composio, devolvió cinco fichas y corrigió dos referencias tras QA. A01 integró el relevo con los cuatro extractos y cerró el briefing.
-- **Última tarea completada:** continuación supervisada A01/A02 completada mediante Composio y briefing privado local actualizado. Publicación privada y recuperación 5/5 por Project aprobadas. La consolidación local conserva el manifiesto de 11 archivos y 64 referencias. AAOS-MEM-CTX-01 DONE y AAOS-GPT-02 PASS y CLOSED, EX-60c6bad1 SUCCESS/VERIFIED, relectura por celdas.
-- **Bloqueos:** visor local bloqueado por política del navegador autorizado. El contenido por sección de ESTADO_ACTUAL y PROTOCOLO_OPERATIVO sigue sin confirmarse. La alternativa Composio resolvió el bloqueo para esta lectura. Requisitos, vigencia externa y ajuste al perfil siguen sin verificar. No hay nuevos activadores ni escrituras productivas.
-- **Siguiente acción exacta:** revisar BRIEFING_SEGUIMIENTO_A01_A02.md en outputs. Confirmar prioridades y decidir si se autoriza verificación de requisitos y vigencia de las cinco vacantes.
+- **Corte:** 10 de diciembre de 2026, Ciudad de México. AAOS V1.0 bajo demanda.
+- **Objetivo actual:** usar los dos Projects configurados. La programación productiva inicial queda pendiente de aprobación agrupada.
+- **Revisión Git de implementación:** 987e605 para A05, guía de uso y puesta en marcha; 5d8571b para continuación A01/A02; 2a12bef para publicación y recuperación contextual. La revisión del archivo se obtiene con git log -1 -- CHECKPOINT_IMPLEMENTACION.md.
+- **Revisión desplegada registrada:** Apps Script d149862 más Gpt02Window.gs de 30a6e09 en sandbox. Sin cambios de código, propiedades, permisos o disparadores en esta fase. El último inventario de sandbox verificado fue cero.
+- **Memoria:** AAOS-CTX 2026-12-10.1, 164 nodos y 217 relaciones. Grafo local SHA-256 96B53343F8D98D2CA2A1FCEAF00C6D47E6C1A3145D948F26DE9DD55F570D1793. Ubicación C:/Users/there/Documents/Codex/Alexander-Agent-OS/memoria-contextual/2026-12-10.1. Graphify 0.9.129 auxiliar. Extracto, manifiesto y arranque privados en https://docs.google.com/document/d/1PTsnvDyEAoVv53u6oe4k9-YMnckxehP4tw7qkWb7Mns/edit. Recuperación 5/5 previa en ambos Projects por Composio.
+- **Roles configurados:** Claude Operaciones A01/A02/A03; ChatGPT Dirección y Creación A04 y QA transversal; Codex A05 bajo demanda mediante AGENTS.md. Antigravity complementario. Instrucciones de ambos Projects guardadas y cotejadas al reabrir.
+- **Orquestación y seguridad:** AAOS-GPT-02 PASS y CLOSED, EX-60c6bad1. Reutilizar COLA_TAREAS, COLA_ESCRITURA, REGISTRO_EJECUCIONES, buzones y controles existentes en su alcance autorizado. El dispatcher permanece aislado en sandbox. Ninguna escritura productiva autorizada.
+- **Programaciones:** cinco horarios propuestos, cero activados por esta fase. Claude Programadas no mostró una programación AAOS activa en el inventario visible. Una ejecución anterior acreditó el programador en nube para un ensayo puntual. Capacidades, identidad y permisos de cada horario productivo todavía requieren preflight tras aprobarlo. A05 bajo demanda.
+- **Última tarea completada:** configuración V1.0 para uso interactivo, guía y autorización agrupada. Piloto supervisado A01/A02 aceptado como completado.
+- **Bloqueos para operación programada:** aprobación agrupada pendiente, comprobación de capacidades en las ejecuciones recurrentes y falta de autorización para destinos o dispatcher productivo. El visor HTML queda como mantenimiento posterior.
+- **Siguiente acción exacta:** abrir Dirección y Creación para estudiar, crear o revisar, y Operaciones para solicitar tareas o briefing. Para ejecutar horarios, aprobar el alcance único en docs/projects/PUESTA_EN_MARCHA_AAOS_V1.md. Activar únicamente los horarios que pasen preflight.
 
 ## Historial
+
+### Cierre V1.0 bajo demanda · 10 de diciembre de 2026
+
+Se canceló la investigación profesional en curso al recibir la directiva de cierre. El briefing laboral anterior se conserva como historial y no se publicaron cambios sobre vacantes. Se configuraron A01–A05 y QA en los dos Projects privados existentes y el repositorio. Los cambios persistentes en ambos Projects se cotejaron al reabrir los diálogos. Se revisó el inventario visible de Claude Programadas y se dejó preparada la autorización única con horarios, fuentes, destinos, seguridad y procedimiento de pausa. No se repitieron pruebas aceptadas, ni se amplió el grafo, ni se habilitaron programaciones productivas.
+
 
 ### Relevo A01/A02 completado mediante Composio · 10 de diciembre de 2026
 
