@@ -3,19 +3,23 @@
 ## Estado vigente
 
 - **Corte:** 10 de diciembre de 2026, Ciudad de México. AAOS V1.0 interactivo con recuperación local. Cierre ampliado de orquestación pendiente.
-- **Objetivo actual:** probar la invocación desde OpenClaw y habilitar, tras aprobación, consulta estructurada privada en los dos Projects y los horarios productivos aprobados.
+- **Objetivo actual:** conservar la conexión local de Companion y la consulta MCP verificada. Mantener la publicación remota y los horarios sujetos a aprobación.
 - **Revisión Git de implementación:** fc7561e para consulta, enrutamiento y transporte local; 5b88bef para cierre interactivo. La revisión del checkpoint se obtiene con git log -1 -- CHECKPOINT_IMPLEMENTACION.md.
 - **Grafo:** Graphify 0.9.129, query/path/explain comprobados. AAOS-CTX 2026-12-10.1 conserva 164 nodos y 217 relaciones. SHA-256 de graph.json 96B53343F8D98D2CA2A1FCEAF00C6D47E6C1A3145D948F26DE9DD55F570D1793. Ubicación C:/Users/there/Documents/Codex/Alexander-Agent-OS/memoria-contextual/2026-12-10.1.
 - **Consulta y rutas:** tools/aaos_graph.py, AAOS-ROUTE-1. Consulta estructurada local basada en Graphify JSON y registro de afirmaciones. Entidades, alias, relaciones, rutas, procedencia y vigencia con límites. Propuesta de delegación sin escritura. Pruebas 10/10 de clasificación y selección, más ruta Tectra → Excel y stdio de solo lectura.
-- **OpenClaw:** 2026.12.7, perfil local AAOS, loopback y token. OAuth confirmado, openai/gpt-6-astra. Gateway autenticado y listo en 127.0.0.1:18789. Turno real con aaos-graph PASS. Vinculación de Companion pendiente.
+- **OpenClaw:** 2026.12.7, perfil local AAOS, loopback y token. OAuth confirmado, openai/gpt-6-astra. Gateway autenticado y listo en 127.0.0.1:18789. Turno real con aaos-graph PASS. Companion 2026.12.1 vinculado con credencial de dispositivo.
 - **Projects y memoria remota:** instrucciones AAOS-ROUTE-1 guardadas y verificadas en ChatGPT y Claude. Recuperación del extracto documental privado previamente verificada. Consulta dinámica remota pendiente de publicar el índice candidato de 4 entidades, 7 relaciones y 12 reglas. No depende de un MCP local en su diseño.
 - **Agentes:** A01/A02/A03 en Claude, A04 y QA en ChatGPT, A05 bajo demanda en Codex. Cinco horarios productivos preparados y sin activar. Mantener aprobaciones, pausa y revisión de herramientas en sus fuentes operativas.
 - **Apps Script:** d149862 más Gpt02Window.gs de 30a6e09 registrado en sandbox. AAOS-GPT-02 PASS y CLOSED, EX-60c6bad1. Sin cambios de dispatcher, propiedades, colas, buzones o disparadores en esta fase.
-- **Última tarea completada:** turno real de OpenClaw con evidencia de consulta MCP. Falta vincular Companion.
-- **Pendientes de cierre:** verificar los pasos de OpenClaw indicados arriba. Índice privado, verificación remota y horarios siguen sujetos a aprobación separada.
-- **Siguiente acción exacta:** mantener el Gateway abierto. En otra ventana del menú AAOS usar la opción 3 y pegar el secreto solo en Shared token de Companion. Check connection y Next. Verificar cliente antes de autorizar capacidades del PC.
+- **Última tarea completada:** vinculación de OpenClaw Windows Tray, comprobada en la interfaz y en el Gateway. Prueba de modelo en curso en el asistente.
+- **Pendientes de cierre:** índice privado, verificación remota y horarios sujetos a aprobación separada.
+- **Siguiente acción exacta:** esperar el resultado de Current model en Companion sin repetir la autorización.
 
 ## Historial
+
+### 2026-12-10 19:06 CDMX · Companion vinculado
+
+- El token era válido. El Gateway informó pairing-required desde 127.0.0.1. Con aprobación explícita se vinculó exclusivamente OpenClaw Windows Tray con operator.admin y operator.pairing. Verificados devices list, Check connection, Next y sesión mode=ui auth=device-token. Node mode y Local MCP Server de Companion desactivados. Perfil local con token, aaos-graph y AAOS-ROUTE-1 conservados. Prueba de modelo en curso en el asistente.
 
 ### 2026-12-10 18:58 CDMX · OpenClaw
 
