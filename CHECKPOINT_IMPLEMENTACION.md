@@ -2,20 +2,76 @@
 
 ## Estado vigente
 
-- **Corte:** 10 de diciembre de 2026, Ciudad de México. AAOS V1.0 interactivo con recuperación local. Cierre ampliado de orquestación pendiente.
-- **Objetivo actual:** conservar la conexión local de Companion y la consulta MCP verificada. Mantener la publicación remota y los horarios sujetos a aprobación.
-- **Revisión Git de implementación:** fc7561e para consulta, enrutamiento y transporte local; 5b88bef para cierre interactivo. La revisión del checkpoint se obtiene con git log -1 -- CHECKPOINT_IMPLEMENTACION.md.
-- **Grafo:** Graphify 0.9.129, query/path/explain comprobados. AAOS-CTX 2026-12-10.1 conserva 164 nodos y 217 relaciones. SHA-256 de graph.json 96B53343F8D98D2CA2A1FCEAF00C6D47E6C1A3145D948F26DE9DD55F570D1793. Ubicación C:/Users/there/Documents/Codex/Alexander-Agent-OS/memoria-contextual/2026-12-10.1.
-- **Consulta y rutas:** tools/aaos_graph.py, AAOS-ROUTE-1. Consulta estructurada local basada en Graphify JSON y registro de afirmaciones. Entidades, alias, relaciones, rutas, procedencia y vigencia con límites. Propuesta de delegación sin escritura. Pruebas 10/10 de clasificación y selección, más ruta Tectra → Excel y stdio de solo lectura.
-- **OpenClaw:** 2026.12.7, perfil local AAOS, loopback y token. OAuth confirmado, openai/gpt-6-astra. Gateway autenticado y listo en 127.0.0.1:18789. Turno real con aaos-graph PASS. Companion 2026.12.1 vinculado con credencial de dispositivo.
-- **Projects y memoria remota:** instrucciones AAOS-ROUTE-1 guardadas y verificadas en ChatGPT y Claude. Recuperación del extracto documental privado previamente verificada. Consulta dinámica remota pendiente de publicar el índice candidato de 4 entidades, 7 relaciones y 12 reglas. No depende de un MCP local en su diseño.
-- **Agentes:** A01/A02/A03 en Claude, A04 y QA en ChatGPT, A05 bajo demanda en Codex. Cinco horarios productivos preparados y sin activar. Mantener aprobaciones, pausa y revisión de herramientas en sus fuentes operativas.
-- **Apps Script:** d149862 más Gpt02Window.gs de 30a6e09 registrado en sandbox. AAOS-GPT-02 PASS y CLOSED, EX-60c6bad1. Sin cambios de dispatcher, propiedades, colas, buzones o disparadores en esta fase.
-- **Última tarea completada:** vinculación de OpenClaw Windows Tray, comprobada en la interfaz y en el Gateway. Dos validaciones del asistente agotaron el tiempo. No se confirmó Ready en Companion. El turno real del Gateway sigue aprobado.
-- **Pendientes de cierre:** validación final de Companion por timeout. Índice privado, verificación remota y horarios sujetos a aprobación separada.
-- **Siguiente acción exacta:** mantener abierta la consola del Gateway. Revisar la latencia de la prueba de Current model antes de reintentar. No repetir OAuth ni emparejamiento.
+- **Corte:** 10 de diciembre de 2026, 20:06, Ciudad de México.
+  - R01 de AAOS V1.0 cerrado con la TUI de OpenClaw sobre el Gateway existente.
+  - R03 tiene transporte automático verificado de OpenClaw a COLA_TAREAS por Composio.
+  - El consumo programado de A01–A04 y QA sigue sujeto a la autorización agrupada.
+- **Objetivo actual:** completar R01 y R03 sobre la implementación existente, sin repetir OAuth, emparejamiento, AAOS-GPT-02 ni el piloto A01/A02.
+- **Relevo técnico:** Claude Code actúa como A05 y responsable técnico. Codex queda como respaldo. CLAUDE.md remite a AGENTS.md.
+- **Revisión Git:** base e7c10ab. El commit del 10 de diciembre a las 20:06 contiene R01 y R03. La revisión del checkpoint se obtiene con `git log -1 -- CHECKPOINT_IMPLEMENTACION.md`.
+- **Grafo:** Graphify 0.9.129. AAOS-CTX 2026-12-10.1 conserva 164 nodos y 217 relaciones.
+  - SHA-256 de graph.json: 96B53343F8D98D2CA2A1FCEAF00C6D47E6C1A3145D948F26DE9DD55F570D1793.
+  - SHA-256 de AFIRMACIONES.json: CF2C2A444A5184ACE01A721BAB7B7D3C599AFFF69C88F26D322A54448FA423CF.
+  - Ambos se verificaron contra MANIFEST.json.
+  - tools/aaos_graph.py resuelve la revisión vigente con VIGENTE.json. Si no existe, usa 2026-12-10.1.
+- **Índice remoto completo:** `tools/aaos_export_index.py --completo` proyecta las 59 entidades, las 64 afirmaciones (128 filas), NIKE-SALIDA y las 12 reglas.
+  - SHA-256 de la proyección: 4DFF637C3126603ACCBD6C6E25C51B5F740A23BCB18539616DED1B9738741310.
+  - No se publicó; requiere autorización.
+  - `tools/aaos_knowledge.py` añade propuestas, revisión y una aplicación versionada que no sobrescribe revisiones.
+- **OpenClaw:** 2026.12.7 con el perfil aislado, solo loopback 127.0.0.1:18789 y autenticación por token. Modelo openai/gpt-6-astra.
+  - Arranque y parada reproducibles con `tools/openclaw/aaos-openclaw.ps1 start|stop|status|tui|dashboard`.
+  - `stop` cierra el árbol del Gateway. Si no, el app-server de Codex conserva un catálogo MCP antiguo.
+  - El arranque en frío tarda entre 2 y 5 min.
+  - El lanzador de outputs `ABRIR_OPENCLAW_AAOS.cmd` añade la opción 7 (TUI) y la 8 (Dashboard).
+- **Interfaces:**
+  - TUI verificada en conversación normal, consulta contextual y delegación.
+  - Control UI local: HTTP 200. Alexander la abre con `dashboard`, que no imprime el token.
+  - Companion se reconecta tras cada reinicio con device-token y mode=ui, sin volver a emparejar.
+- **Delegación:** `aaos_delegate` acepta las acciones delegate, sent, receipt y status.
+  - OpenClaw registra la tarea, verifica que el ID no exista, la anexa con su app Composio, la confirma, recupera el resultado por ID y lo guarda.
+  - ChatGPT y Claude Projects escriben en COLA_TAREAS por Composio, como en AAOS-GPT-02 y AAOS-MEM-CTX-01.
+- **Agentes:** A01, A02 y A03 en Claude; A04 y QA en ChatGPT; A05 bajo demanda en Claude Code o Codex.
+  - Cinco horarios preparados y sin activar.
+  - El inventario de tareas programadas en la nube tiene 9 entradas deshabilitadas y ninguna de AAOS activa.
+- **Apps Script:** d149862 más Gpt02Window.gs, en sandbox. Sin cambios en dispatcher, propiedades, buzones ni disparadores.
+- **Pruebas:** Python 15/15 (tests/test_aaos_v1_cierre.py y test_security_and_reconcile) y Node 20/20.
+- **Última tarea completada:** delegación sintética AAOS-A05-0CE872F5 de extremo a extremo desde la TUI. Resultado DONE, dictamen PASS y QA PENDING.
+- **Bloqueos R01:** ninguno funcional.
+  - No se verificó el panel de chat de Companion: su ventana no se puede capturar y su validación agota los 30 s frente a los 87 s del arranque en frío.
+  - Sin autoarranque al iniciar sesión, pendiente de autorización. Tras reiniciar el PC hay que usar la opción 7 del lanzador.
+- **Bloqueos R03:**
+  - El consumo automático de tareas de A01–A04 y QA requiere activar las tareas programadas en la nube de la autorización agrupada.
+  - QA de AAOS-A05-0CE872F5 pendiente.
+  - Si la app Composio de OpenClaw falla, la tarea queda en la bandeja y A05 la sube a mano.
+- **Siguiente acción exacta:** obtener la autorización agrupada:
+  1. Tareas programadas en la nube con consumo de COLA_TAREAS solo en filas propias.
+  2. Publicación privada del índice completo.
+  3. Anexo de instrucciones de los Projects.
+  4. Autoarranque opcional del Gateway.
+
+  Después, activar solo lo aprobado y verificar consumo, resultado, pausa, desactivación y fallo.
 
 ## Historial
+
+### 2026-12-10 20:06 CDMX · R01 y R03 (Claude Code como A05)
+
+- **Gateway:** recuperado con `tools/openclaw/aaos-openclaw.ps1`.
+  - El MCP aaos-graph (PID 12916, de las 19:27) se había iniciado antes de añadir `aaos_delegate`. El app-server de Codex conservaba su catálogo y `openclaw mcp reload` no lo renovaba.
+  - Se corrigió `stop` para cerrar el árbol del proceso y se amplió a 10 min la espera de readyz.
+  - Dos reinicios terminaron con readyz 200 (93 s y 135 s tras escuchar).
+  - Companion se reconectó con device-token, sin volver a emparejar.
+- **TUI:**
+  - Conversación normal (sesión aaos-r01-conversacion) respondida sin herramientas.
+  - Consulta contextual (sesión aaos-r01-contexto): `aaos_graph_route` query Tectra → Excel. Procedencia PERFIL_MAESTRO y AAOS-MEM-CTX-01 relación 17. Vigencia NO_CONFIRMADA. Revisión 2026-12-10.1.
+- **Composio de OpenClaw:** leyó COLA_TAREAS!A1:L1 con GOOGLESHEETS_VALUES_GET (log_yAR7Q_0i7Ltl).
+- **Delegación sintética (sesión aaos-r01-delegacion):**
+  - `aaos_delegate` registró AAOS-A05-0CE872F5. La app Composio verificó que el ID no existía (log_cCXPo6TVB7TO), anexó la fila en COLA_TAREAS!A7:L7 (log_bSWJZE0fZkFa) y la confirmó con `sent`.
+  - A05 releyó la fila por ID (log_8ZiNHytQVGNB) y comprobó los SHA-256 de graph.json y AFIRMACIONES.json frente a MANIFEST.json: PASS.
+  - A05 escribió solo H7, J7 y L7 (log_3NTlRJ0i41ql).
+  - OpenClaw leyó la fila por ID (log_Y--GtAyl0Gos), guardó el recibo con `receipt` y `status` devolvió DONE, QA PENDING y PASS.
+  - Evidencia local en Documents/Codex/Alexander-Agent-OS/delegaciones: SALIDA, ENVIADOS y RECIBOS.
+- **Pruebas:** Python 15/15 y Node 20/20.
+- **Sin cambios:** producción, índice remoto, Projects y programaciones. No se repitieron OAuth, emparejamiento, AAOS-GPT-02 ni el piloto A01/A02.
 
 ### 2026-12-10 19:11 CDMX · Companion vinculado
 

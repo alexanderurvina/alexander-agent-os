@@ -9,12 +9,22 @@ import time
 import unicodedata
 
 ROOT = Path(__file__).resolve().parents[1]
-DEFAULT = Path.home() / "Documents/Codex/Alexander-Agent-OS/memoria-contextual/2026-12-10.1"
+MEMROOT = Path.home() / "Documents/Codex/Alexander-Agent-OS/memoria-contextual"
+BASE_REVISION = "2026-12-10.1"
 POLICY = ROOT / "tools/aaos_capabilities.json"
 
 
 def load(path):
     return json.loads(path.read_text(encoding="utf-8-sig"))
+
+
+def current_memory(root=MEMROOT):
+    """Revisión vigente según VIGENTE.json; sin puntero, la revisión base aprobada."""
+    pointer = root / "VIGENTE.json"
+    return root / (load(pointer)["revision"] if pointer.exists() else BASE_REVISION)
+
+
+DEFAULT = current_memory()
 
 
 def normalize(value):
@@ -169,7 +179,11 @@ def run(args):
         explicit_agents = {
             candidate.upper() for candidate in re.findall(r"\ba0[1-5]\b", terms)
         }
-        if len(explicit_agents) == 1:
+        # "A01, asigna a A04 ..." nombra coordinador y destinatario: prevalece el destinatario explícito.
+        target = re.search(r"\b(?:asigna|delega|encarga)\w*\s+(?:a|al)\s+(a0[1-5]|qa)\b", terms)
+        if target:
+            agent = target.group(1).upper()
+        elif len(explicit_agents) == 1:
             agent = next(iter(explicit_agents))
         elif len(explicit_agents) > 1:
             failure = failure or "Varios responsables explícitos; confirmar el destinatario."

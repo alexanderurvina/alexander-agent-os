@@ -10,4 +10,10 @@
 
 **Pausa.** En un chat en curso usa **Detener** y deja asentado el alcance de la pausa en Operaciones. Si se autorizan horarios, desactiva sus interruptores en **Claude → Programadas** y verifica que no figuren futuras ejecuciones. Si hay un ciclo de Apps Script autorizado, el operador usa el control existente `SYSTEM_PAUSED=TRUE` y revisa ejecuciones y activadores. Para tareas ya iniciadas, revisa bitácora y efectos antes de reintentar. V1.0 arranca bajo demanda y la programación productiva está pendiente.
 
+**OpenClaw en este PC.** Desde la raíz del repositorio ejecuta `powershell -ExecutionPolicy Bypass -File tools\openclaw\aaos-openclaw.ps1 start`. El agente tarda de 2 a 5 min en quedar listo. Después abre la conversación con `... aaos-openclaw.ps1 tui` o la interfaz web local con `... aaos-openclaw.ps1 dashboard`.
+- Para usar aaos-graph, escribe «Consulta contextual AAOS: …».
+- Para delegar, escribe «A01, asigna a A0X …». OpenClaw registra la tarea en COLA_TAREAS por Composio y consulta el resultado con aaos_delegate status.
+- Pausa: `... aaos-openclaw.ps1 stop`.
+- El Gateway solo escucha en 127.0.0.1. Con el PC apagado o el Gateway detenido, OpenClaw no responde. ChatGPT, Claude y las tareas en la nube siguen disponibles.
+
 **Consulta de grafo.** En Codex, pide «consulta el grafo AAOS sobre …» o ejecuta python tools/aaos_graph.py query "Tectra". Los Projects usan la política común y el extracto aprobado. El índice dinámico remoto está pendiente de publicación autorizada.

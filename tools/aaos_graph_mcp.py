@@ -1,9 +1,10 @@
-"""AAOS JSON-RPC MCP endpoint, stdio only. Advertises one read-only tool."""
+"""AAOS JSON-RPC MCP endpoint, stdio only. Graph route (read-only) and local delegation outbox."""
 from argparse import Namespace
 import json
 import sys
 
-from aaos_graph import DEFAULT, run
+from aaos_delegate import delegate, mark_sent, record_receipt, status
+from aaos_graph import current_memory, run
 
 TOOL = {
     "name": "aaos_graph_route",
@@ -24,6 +25,50 @@ TOOL = {
 }
 
 
+DELEGATE_TOOL = {
+    "name": "aaos_delegate",
+    "description": ("AAOS-ROUTE-1 delegation to COLA_TAREAS. delegate: validate and register the task locally and "
+                    "return the exact Composio transport (check id absent, append row, then call sent). sent: confirm "
+                    "the appended range. receipt: store the COLA_TAREAS row read by id. status: latest local receipt. "
+                    "This tool only writes local files; the Sheets write goes through the authorized Composio app."),
+    "annotations": {"readOnlyHint": False, "destructiveHint": False, "idempotentHint": True, "openWorldHint": False},
+    "inputSchema": {
+        "type": "object",
+        "properties": {
+            "action": {"type": "string", "enum": ["delegate", "sent", "receipt", "status"]},
+            "text": {"type": "string", "maxLength": 600},
+            "objective": {"type": "string", "maxLength": 600},
+            "criterion": {"type": "string", "maxLength": 400},
+            "taskId": {"type": "string", "maxLength": 40},
+            "range": {"type": "string", "maxLength": 40},
+            "row": {"type": "array", "items": {"type": "string", "maxLength": 4000}, "minItems": 10, "maxItems": 12},
+        },
+        "required": ["action"],
+        "additionalProperties": False,
+    },
+}
+
+
+def call_delegate(arguments):
+    action = arguments.get("action")
+    if action == "receipt":
+        row = arguments.get("row")
+        if not isinstance(row, list) or not all(isinstance(cell, str) for cell in row):
+            raise ValueError("row debe ser la fila A:L como lista de textos")
+        return record_receipt(row)
+    if action in ("status", "sent"):
+        identifier = arguments.get("taskId")
+        if not isinstance(identifier, str) or not identifier.startswith("AAOS-"):
+            raise ValueError("taskId inválido")
+        return status(identifier) if action == "status" else mark_sent(identifier, arguments.get("range"))
+    if action != "delegate":
+        raise ValueError("Acción inválida")
+    values = [arguments.get(key) for key in ("text", "objective", "criterion")]
+    if not all(isinstance(value, str) and value.strip() for value in values):
+        raise ValueError("text, objective y criterion son obligatorios")
+    return delegate(values[0], values[1], "OpenClaw", values[2])
+
+
 def call(arguments):
     text = arguments.get("text")
     mode = arguments.get("mode", "route")
@@ -40,7 +85,7 @@ def call(arguments):
         raise ValueError("Presupuesto fuera de alcance")
     if revision is not None and (not isinstance(revision, str) or len(revision) > 40):
         raise ValueError("expectedRevision fuera de alcance")
-    return run(Namespace(text=text, mode=mode, to=target, budget=budget, memory=DEFAULT,
+    return run(Namespace(text=text, mode=mode, to=target, budget=budget, memory=current_memory(),
                          expected=revision, limit=8, depth=3 if mode == "path" else 2))
 
 
@@ -55,13 +100,19 @@ def handle(rpc):
     if method == "ping":
         return {}
     if method == "tools/list":
-        return {"tools": [TOOL]}
+        return {"tools": [TOOL, DELEGATE_TOOL]}
     if method == "tools/call" and params.get("name") == TOOL["name"]:
         try:
             result = call(params.get("arguments", {}))
             return {"content": [{"type": "text", "text": json.dumps(result, ensure_ascii=False)}],
                     "isError": bool(result["error_recuperacion"])}
         except (TypeError, AttributeError, ValueError) as error:
+            return {"content": [{"type": "text", "text": str(error)}], "isError": True}
+    if method == "tools/call" and params.get("name") == DELEGATE_TOOL["name"]:
+        try:
+            result = call_delegate(params.get("arguments", {}))
+            return {"content": [{"type": "text", "text": json.dumps(result, ensure_ascii=False)}], "isError": False}
+        except (TypeError, AttributeError, ValueError, KeyError) as error:
             return {"content": [{"type": "text", "text": str(error)}], "isError": True}
     raise LookupError("Método desconocido")
 
