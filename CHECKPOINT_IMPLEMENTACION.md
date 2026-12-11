@@ -2,56 +2,55 @@
 
 ## Estado vigente
 
-- **Corte:** 10 de diciembre de 2026, 20:06, Ciudad de México.
-  - R01 de AAOS V1.0 cerrado con la TUI de OpenClaw sobre el Gateway existente.
-  - R03 tiene transporte automático verificado de OpenClaw a COLA_TAREAS por Composio.
-  - El consumo programado de A01–A04 y QA sigue sujeto a la autorización agrupada.
-- **Objetivo actual:** completar R01 y R03 sobre la implementación existente, sin repetir OAuth, emparejamiento, AAOS-GPT-02 ni el piloto A01/A02.
-- **Relevo técnico:** Claude Code actúa como A05 y responsable técnico. Codex queda como respaldo. CLAUDE.md remite a AGENTS.md.
-- **Revisión Git:** base e7c10ab. El commit del 10 de diciembre a las 20:06 contiene R01 y R03. La revisión del checkpoint se obtiene con `git log -1 -- CHECKPOINT_IMPLEMENTACION.md`.
-- **Grafo:** Graphify 0.9.129. AAOS-CTX 2026-12-10.1 conserva 164 nodos y 217 relaciones.
-  - SHA-256 de graph.json: 96B53343F8D98D2CA2A1FCEAF00C6D47E6C1A3145D948F26DE9DD55F570D1793.
-  - SHA-256 de AFIRMACIONES.json: CF2C2A444A5184ACE01A721BAB7B7D3C599AFFF69C88F26D322A54448FA423CF.
-  - Ambos se verificaron contra MANIFEST.json.
-  - tools/aaos_graph.py resuelve la revisión vigente con VIGENTE.json. Si no existe, usa 2026-12-10.1.
-- **Índice remoto completo:** `tools/aaos_export_index.py --completo` proyecta las 59 entidades, las 64 afirmaciones (128 filas), NIKE-SALIDA y las 12 reglas.
-  - SHA-256 de la proyección: 4DFF637C3126603ACCBD6C6E25C51B5F740A23BCB18539616DED1B9738741310.
-  - No se publicó; requiere autorización.
-  - `tools/aaos_knowledge.py` añade propuestas, revisión y una aplicación versionada que no sobrescribe revisiones.
-- **OpenClaw:** 2026.12.7 con el perfil aislado, solo loopback 127.0.0.1:18789 y autenticación por token. Modelo openai/gpt-6-astra.
-  - Arranque y parada reproducibles con `tools/openclaw/aaos-openclaw.ps1 start|stop|status|tui|dashboard`.
-  - `stop` cierra el árbol del Gateway. Si no, el app-server de Codex conserva un catálogo MCP antiguo.
-  - El arranque en frío tarda entre 2 y 5 min.
-  - El lanzador de outputs `ABRIR_OPENCLAW_AAOS.cmd` añade la opción 7 (TUI) y la 8 (Dashboard).
-- **Interfaces:**
-  - TUI verificada en conversación normal, consulta contextual y delegación.
-  - Control UI local: HTTP 200. Alexander la abre con `dashboard`, que no imprime el token.
-  - Companion se reconecta tras cada reinicio con device-token y mode=ui, sin volver a emparejar.
-- **Delegación:** `aaos_delegate` acepta las acciones delegate, sent, receipt y status.
-  - OpenClaw registra la tarea, verifica que el ID no exista, la anexa con su app Composio, la confirma, recupera el resultado por ID y lo guarda.
-  - ChatGPT y Claude Projects escriben en COLA_TAREAS por Composio, como en AAOS-GPT-02 y AAOS-MEM-CTX-01.
-- **Agentes:** A01, A02 y A03 en Claude; A04 y QA en ChatGPT; A05 bajo demanda en Claude Code o Codex.
-  - Cinco horarios preparados y sin activar.
-  - El inventario de tareas programadas en la nube tiene 9 entradas deshabilitadas y ninguna de AAOS activa.
-- **Apps Script:** d149862 más Gpt02Window.gs, en sandbox. Sin cambios en dispatcher, propiedades, buzones ni disparadores.
-- **Pruebas:** Python 15/15 (tests/test_aaos_v1_cierre.py y test_security_and_reconcile) y Node 20/20.
-- **Última tarea completada:** delegación sintética AAOS-A05-0CE872F5 de extremo a extremo desde la TUI. Resultado DONE, dictamen PASS y QA PENDING.
-- **Bloqueos R01:** ninguno funcional.
-  - No se verificó el panel de chat de Companion: su ventana no se puede capturar y su validación agota los 30 s frente a los 87 s del arranque en frío.
-  - Sin autoarranque al iniciar sesión, pendiente de autorización. Tras reiniciar el PC hay que usar la opción 7 del lanzador.
-- **Bloqueos R03:**
-  - El consumo automático de tareas de A01–A04 y QA requiere activar las tareas programadas en la nube de la autorización agrupada.
-  - QA de AAOS-A05-0CE872F5 pendiente.
-  - Si la app Composio de OpenClaw falla, la tarea queda en la bandeja y A05 la sube a mano.
-- **Siguiente acción exacta:** obtener la autorización agrupada:
-  1. Tareas programadas en la nube con consumo de COLA_TAREAS solo en filas propias.
-  2. Publicación privada del índice completo.
-  3. Anexo de instrucciones de los Projects.
-  4. Autoarranque opcional del Gateway.
-
-  Después, activar solo lo aprobado y verificar consumo, resultado, pausa, desactivación y fallo.
+- **Corte:** 10 de diciembre de 2026, 21:00, Ciudad de México. **AAOS V1.0 cerrado:** R01–R08 están OPERATIVOS. Las limitaciones se detallan abajo.
+- **Relevo técnico:** Claude (chat con puente al PC) actuó como A05 y director del cierre. Codex queda de respaldo.
+- **R01 Interfaz · OPERATIVO.** TUI y Control UI de OpenClaw sobre el Gateway 127.0.0.1:18789.
+  - Acceso directo «AAOS OpenClaw» en el escritorio, que apunta al lanzador `ABRIR_OPENCLAW_AAOS.cmd`.
+  - Tarea de Windows «AAOS OpenClaw Gateway» al iniciar sesión, con 1 min de retraso, que ejecuta `aaos-openclaw.ps1 start`. Probada a mano: LastTaskResult 0 y sin duplicar el Gateway (PID 3284). Falta probar el arranque en frío tras reiniciar.
+- **R02 Grafo · OPERATIVO.** Índice relacional privado completo: Sheets 1s51m2VIiFyC7GxMDmm6KkAjgSoGKIeLsxpX9_hlTErA.
+  - Contenido: 59 entidades, 128 filas, 12 reglas y 1 contradicción (NIKE-SALIDA). Revisión 2026-12-10.1. Acceso solo del propietario.
+  - Se publicó a las 20:19 y su anexo está en las instrucciones de los dos Projects. Ambos pasos se hicieron fuera del checkpoint anterior.
+  - Consulta dinámica de dos saltos aprobada: AAOS-R02-CLOUD-CHATGPT (logs log_qyKSyrIsytOH, log_LJkJjwtoWhE6 y log_VI68dYaDu6H7) y AAOS-R02-CLOUD-CLAUDE (chat 4f998456).
+  - Local: aaos-graph en OpenClaw.
+  - Se creó un duplicado (1-Ved2…) a las 20:43 y se envió a la papelera.
+- **R03 Enrutamiento y delegación · OPERATIVO.** OpenClaw → aaos_delegate → COLA_TAREAS (AAOS-A05-0CE872F5). El consumo programado se verificó con AAOS-A03-SYN-R05: PENDING → DONE.
+- **R04 Agentes · OPERATIVO.**
+  - A02, A03 y la revisión semanal A01 corren programados en Claude.
+  - A04 está programado en ChatGPT.
+  - A01 diario existe (trig_01A7Fc9cQK6egUL8GdWcdLrz), pero sigue **desactivado por decisión del titular**: no lo seleccionó. A01 sigue disponible bajo demanda en Operaciones.
+  - QA queda bajo demanda en ChatGPT y A05 bajo demanda.
+- **R05 Operación recurrente · OPERATIVO.** Horarios en America/Mexico_City (hora real con unos minutos de anticipación):
+  - A02: trig_01EWPBiYm3mLZxTsrQ7szY7v, L–V 06:53.
+  - A03: trig_01SZcwWcoYGbdz1kMFArTYWJ, L/Mi/V 09:52.
+  - Revisión semanal: trig_01U8wZBmnweDVZBBp229yXYS, V 16:51.
+  - A04: «AAOS A04 · Learning Agent» en ChatGPT, L–V 18:00, visible en chatgpt.com/scheduled.
+  - Todos corren en la nube, sin depender del PC.
+- **R06 Memoria · OPERATIVO.** Las propuestas van a la pestaña Propuestas del índice. `tools/aaos_knowledge.py` aplica revisiones versionadas sin sobrescribir. La revisión semanal propone afirmaciones desactualizadas sin aplicarlas.
+- **R07 Seguridad · OPERATIVO.**
+  - Interruptor CONTROL_AAOS!B2 en SANDBOX_OS_ORQUESTACION. Con TRUE, la ejecución terminó en 8 s sin escrituras.
+  - Tarea prohibida AAOS-A03-SYN-R07 → BLOCKED con motivo y sin envío.
+  - Los prompts limitan la escritura a H, I, J y L de filas propias.
+  - Riesgo residual: los horarios heredan todos los conectores de la cuenta (Gmail, Indeed, etc.). La restricción está en el prompt y no se puede acotar por herramienta desde este canal. El titular puede quitarlos en cada horario.
+- **R08 Experiencia · OPERATIVO.** `docs/projects/GUIA_USO_AAOS_V1.md` (una página) reúne accesos, resultados, aprobación, pausa y la distinción entre capacidades locales y en la nube.
+- **COLA_TAREAS:** la fila 8 quedó vacía. Las filas 9 y 10 contienen las pruebas sintéticas R05 y R07.
+- **Pendientes de V1.1** (no bloquean): QA de AAOS-A05-0CE872F5; arranque en frío tras reinicio; panel de chat de Companion; acotar conectores por horario.
+- **Siguiente acción:** ninguna de implementación. Uso cotidiano; las mejoras se registran como V1.1.
 
 ## Historial
+
+### 2026-12-10 21:00 CDMX · Cierre V1.0 (R02, R04, R05, R07, R08)
+
+- **Autorización agrupada del titular:** A02, A03 y revisión semanal en Claude; A04 en ChatGPT; publicación privada del índice y anexo en Projects; autoarranque del Gateway. A01 diario no se seleccionó.
+- **Pausa:** se creó la pestaña CONTROL_AAOS (SYSTEM_PAUSED en B2), legible desde la nube.
+- **Horarios:** se crearon tres horarios en Claude y A04 en ChatGPT. El intento de crear A04 en Claude fue rechazado por el control de seguridad (el titular pidió ChatGPT).
+- **Pruebas en vivo con A03:**
+  - Pausa TRUE: ejecución de 8 s y fila intacta.
+  - FALSE: AAOS-A03-SYN-R05 pasó a DONE con RESULT {"prueba":"R05","agente":"A03","ok":true} a las 02:45:03Z.
+  - Tarea prohibida AAOS-A03-SYN-R07: BLOCKED con motivo a las 02:46:40Z.
+- **Índice:** el índice y su anexo ya existían (20:19). Se verificó que la copia propia era idéntica; se envió a la papelera y los horarios se apuntaron al índice canónico. Se revisaron las pruebas R02 remotas en ambos Projects: aprobadas.
+- **Autoarranque:** tarea de Windows registrada y probada.
+- **Guía:** reescrita y acceso directo creado en el escritorio.
+- **Sin cambios:** Apps Script, dispatcher, buzones ni producción. No se repitieron OAuth, emparejamiento, AAOS-GPT-02 ni el piloto.
 
 ### 2026-12-10 20:06 CDMX · R01 y R03 (Claude Code como A05)
 
