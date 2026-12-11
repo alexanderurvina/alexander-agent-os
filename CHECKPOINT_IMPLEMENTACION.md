@@ -11,11 +11,15 @@
 - **Projects y memoria remota:** instrucciones AAOS-ROUTE-1 guardadas y verificadas en ChatGPT y Claude. Recuperación del extracto documental privado previamente verificada. Consulta dinámica remota pendiente de publicar el índice candidato de 4 entidades, 7 relaciones y 12 reglas. No depende de un MCP local en su diseño.
 - **Agentes:** A01/A02/A03 en Claude, A04 y QA en ChatGPT, A05 bajo demanda en Codex. Cinco horarios productivos preparados y sin activar. Mantener aprobaciones, pausa y revisión de herramientas en sus fuentes operativas.
 - **Apps Script:** d149862 más Gpt02Window.gs de 30a6e09 registrado en sandbox. AAOS-GPT-02 PASS y CLOSED, EX-60c6bad1. Sin cambios de dispatcher, propiedades, colas, buzones o disparadores en esta fase.
-- **Última tarea completada:** vinculación de OpenClaw Windows Tray, comprobada en la interfaz y en el Gateway. Prueba de modelo en curso en el asistente.
-- **Pendientes de cierre:** índice privado, verificación remota y horarios sujetos a aprobación separada.
-- **Siguiente acción exacta:** esperar el resultado de Current model en Companion sin repetir la autorización.
+- **Última tarea completada:** vinculación de OpenClaw Windows Tray, comprobada en la interfaz y en el Gateway. Dos validaciones del asistente agotaron el tiempo. No se confirmó Ready en Companion. El turno real del Gateway sigue aprobado.
+- **Pendientes de cierre:** validación final de Companion por timeout. Índice privado, verificación remota y horarios sujetos a aprobación separada.
+- **Siguiente acción exacta:** mantener abierta la consola del Gateway. Revisar la latencia de la prueba de Current model antes de reintentar. No repetir OAuth ni emparejamiento.
 
 ## Historial
+
+### 2026-12-10 19:11 CDMX · Companion vinculado
+
+- El token era válido. El Gateway informó pairing-required desde 127.0.0.1. Con aprobación explícita se vinculó exclusivamente OpenClaw Windows Tray con operator.admin y operator.pairing. Verificados devices list, Check connection, Next y sesión mode=ui auth=device-token. Node mode y Local MCP Server de Companion desactivados. Perfil local con token, aaos-graph y AAOS-ROUTE-1 conservados. Dos validaciones del asistente agotaron el tiempo. No se confirmó Ready en Companion. El turno real del Gateway sigue aprobado.
 
 ### 2026-12-10 19:06 CDMX · Companion vinculado
 
