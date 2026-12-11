@@ -7,15 +7,20 @@
 - **Revisión Git de implementación:** fc7561e para consulta, enrutamiento y transporte local; 5b88bef para cierre interactivo. La revisión del checkpoint se obtiene con git log -1 -- CHECKPOINT_IMPLEMENTACION.md.
 - **Grafo:** Graphify 0.9.129, query/path/explain comprobados. AAOS-CTX 2026-12-10.1 conserva 164 nodos y 217 relaciones. SHA-256 de graph.json 96B53343F8D98D2CA2A1FCEAF00C6D47E6C1A3145D948F26DE9DD55F570D1793. Ubicación C:/Users/there/Documents/Codex/Alexander-Agent-OS/memoria-contextual/2026-12-10.1.
 - **Consulta y rutas:** tools/aaos_graph.py, AAOS-ROUTE-1. Consulta estructurada local basada en Graphify JSON y registro de afirmaciones. Entidades, alias, relaciones, rutas, procedencia y vigencia con límites. Propuesta de delegación sin escritura. Pruebas 10/10 de clasificación y selección, más ruta Tectra → Excel y stdio de solo lectura.
-- **OpenClaw:** 2026.12.7 instalado en C:/Users/there/Documents/Codex/Alexander-Agent-OS/openclaw-runtime. Configuración local aislada y aaos-graph visible en mcp list. El sondeo de OpenClaw falló al crear su bloqueo local en AppData y el permiso solicitado no fue concedido. Endpoint propio probado por separado. Turno con modelo y cuenta sin probar. Sin servicio ni servidor HTTP iniciado.
+- **OpenClaw:** 2026.12.7 en C:/Users/there/Documents/Codex/Alexander-Agent-OS/openclaw-runtime. Perfil aislado local, loopback y token. Companion preparado para ws://127.0.0.1:18789. Pendientes salud autenticada, vinculación, OAuth y turno real con aaos-graph.
 - **Projects y memoria remota:** instrucciones AAOS-ROUTE-1 guardadas y verificadas en ChatGPT y Claude. Recuperación del extracto documental privado previamente verificada. Consulta dinámica remota pendiente de publicar el índice candidato de 4 entidades, 7 relaciones y 12 reglas. No depende de un MCP local en su diseño.
 - **Agentes:** A01/A02/A03 en Claude, A04 y QA en ChatGPT, A05 bajo demanda en Codex. Cinco horarios productivos preparados y sin activar. Mantener aprobaciones, pausa y revisión de herramientas en sus fuentes operativas.
 - **Apps Script:** d149862 más Gpt02Window.gs de 30a6e09 registrado en sandbox. AAOS-GPT-02 PASS y CLOSED, EX-60c6bad1. Sin cambios de dispatcher, propiedades, colas, buzones o disparadores en esta fase.
 - **Última tarea completada:** recuperación local selectiva, enrutamiento, endpoint stdio y política común de Projects. Grafo canónico y memorias remotas preservados.
 - **Pendientes de cierre:** bloqueo local de OpenClaw, autenticación oficial aislada para un turno sintético, publicación privada del índice, verificación remota dinámica y aprobación de horarios. La publicación técnica anterior no autoriza esta representación nueva.
-- **Siguiente acción exacta:** aprobar en bloque la publicación del índice candidato en la subcarpeta privada existente, el acceso de los Projects por Composio en lectura y los horarios del plan previo. Habilitar el bloqueo local de OpenClaw y confirmar autenticación aislada con la suscripción existente antes de probar un turno con evidencia.
+- **Siguiente acción exacta:** finalizar el inicio de sesión oficial de OpenAI en la consola de AAOS y arrancar con la opción 1. Verificar salud, vincular Companion y comprobar la llamada a aaos_graph_route antes de cerrar.
 
 ## Historial
+
+### 2026-12-10 · Conexión de Companion en curso (desde c2a8fc6)
+
+- WinGet informó 0x800701E3. Registro AppX inaccesible desde Codex. Sin reinstalación. Se seleccionó Connect to an existing Gateway y se introdujo la dirección local. No se concedieron capacidades del PC.
+- Permiso acotado de escritura concedido en locks. El arranque desde Codex falla al adquirir la propiedad del estado (error 6/EIO). Puerto 18789 rechazó la conexión. Se observó inicio del flujo de dispositivo de OpenAI, sin confirmar autorización. Se conserva AAOS-ROUTE-1. Sin cambios productivos.
 
 ### Orquestación guiada por grafo · 10 de diciembre de 2026
 
@@ -145,7 +150,7 @@ La conversación de Antigravity se recuperó parcialmente mediante mensajes de t
 ## Próximo relevo
 
 - **Bloqueo:** ninguno para cerrar el ensayo. La integración productiva requiere alcance, permisos y autorización específicos.
-- **Siguiente acción exacta:** acordar la función de Radar de Empleo · Postulaciones y SEGUIMIENTO_VACANTES y autorizar un piloto de lectura con destinos, exclusiones, QA y criterios de rollback explícitos.
+- **Siguiente acción exacta:** finalizar el inicio de sesión oficial de OpenAI en la consola de AAOS y arrancar con la opción 1. Verificar salud, vincular Companion y comprobar la llamada a aaos_graph_route antes de cerrar.
 - **Cambios pendientes:** reubicar por ID los cuatro recursos existentes, renombrar Untitled, inicializar las pestañas con el orden de columnas de Code.gs y verificar un buzón con un proveedor disponible. Cargar 6c109df en el proyecto sandbox únicamente. Ejecutar un ciclo manual con solicitud ficticia, verificar estado, efecto único y bitácora, y repetir la solicitud con la misma clave de idempotencia.
 - **Riesgo pendiente:** la reconciliación de un lease expirado puede interpretar la ausencia de un archivo dentro del destino como ausencia de efecto aunque exista un archivo creado en raíz antes de fallar su traslado. Añadir prueba de ese caso antes de activar disparadores.
 - **Instrucciones:** actualizar este archivo antes y después de cada operación relevante. Registrar IDs, revisión Git, resultado esperado y resultado observado. Ante respuesta incierta, verificar el efecto por ID antes de reintentar. Escalar únicamente permisos puntuales de sandbox, incluida la autorización de Google para la primera ejecución si la solicita. Mantener producción fuera de la prueba.
@@ -292,7 +297,7 @@ Base 6c109df. Antes de escribir en Google, se cotejarán cuenta, permisos, ubica
 - **Última tarea completada:** inventario institucional y publicación privada de cuatro archivos técnicos, con permisos y exactitud comprobados.
 - **Estado del ensayo:** PASS. Claude ejecutó una vez a las 12:28 y Apps Script ejecutó por tiempo a las 12:32:30 del 9 de diciembre (hora de Ciudad de México). AAOS-CLAUDE-02 está DONE; 0 activadores del proyecto.
 - **Bloqueo:** falta prueba real de recuperación desde ambos Projects. El permiso del sandbox sigue siendo individual; no se ampliaron accesos. Career Agent productivo requiere autorización aparte.
-- **Siguiente acción exacta:** Chief of Staff usa PROJECTS_Y_PRUEBAS_MEMORIA.md para configurar los dos Projects privados y cotejar las ocho respuestas, los archivos recuperados, la versión y el método de acceso.
+- **Siguiente acción exacta:** finalizar el inicio de sesión oficial de OpenAI en la consola de AAOS y arrancar con la opción 1. Verificar salud, vincular Companion y comprobar la llamada a aaos_graph_route antes de cerrar.
 - **Pruebas:** 24 locales del repositorio y simulación del temporizador (instalación única, bloqueo de llamada manual, vencimiento y eliminación en DONE). En Google, EX-cacf6284 SUCCESS/VERIFIED, EX-7ec70a6b rechazo por destino y EX-6f085bf6 duplicado. El contender salió en aproximadamente diez segundos con el bloqueo aún retenido y el heartbeat sin cambios.
 - **Cierre:** cotejar los historiales programados de ambos proveedores, INGESTED, COMPLETED, SUCCESS/VERIFIED, un solo efecto y DONE. Verificar que el temporizador desaparezca al terminar o al primer tick posterior al vencimiento, y que Claude no tenga ejecuciones futuras. Si es necesario, retirar solo el temporizador de la prueba. Producción fuera del alcance.
 
