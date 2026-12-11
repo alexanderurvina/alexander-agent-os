@@ -1,4 +1,6 @@
-# Alexander Agent OS v3.0
+# Alexander Agent OS
+
+> **Estado: V1.0 operativa (10 dic 2026).** Guía de uso: [`docs/projects/GUIA_USO_AAOS_V1.md`](docs/projects/GUIA_USO_AAOS_V1.md) · Proceso creativo: [`docs/PROCESO_CREATIVO.md`](docs/PROCESO_CREATIVO.md) · Bitácora técnica: [`CHECKPOINT_IMPLEMENTACION.md`](CHECKPOINT_IMPLEMENTACION.md)
 
 Infraestructura personal de automatización y orquestación multiagente orientada a minimizar carga operativa/administrativa y maximizar tiempo de estudio, portafolio y desarrollo de soluciones para clientes.
 
