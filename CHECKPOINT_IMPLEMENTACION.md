@@ -150,7 +150,7 @@ La conversación de Antigravity se recuperó parcialmente mediante mensajes de t
 ## Próximo relevo
 
 - **Bloqueo:** ninguno para cerrar el ensayo. La integración productiva requiere alcance, permisos y autorización específicos.
-- **Siguiente acción exacta:** finalizar el inicio de sesión oficial de OpenAI en la consola de AAOS y arrancar con la opción 1. Verificar salud, vincular Companion y comprobar la llamada a aaos_graph_route antes de cerrar.
+- **Siguiente acción exacta:** acordar la función de Radar de Empleo · Postulaciones y SEGUIMIENTO_VACANTES y autorizar un piloto de lectura con destinos, exclusiones, QA y criterios de rollback explícitos.
 - **Cambios pendientes:** reubicar por ID los cuatro recursos existentes, renombrar Untitled, inicializar las pestañas con el orden de columnas de Code.gs y verificar un buzón con un proveedor disponible. Cargar 6c109df en el proyecto sandbox únicamente. Ejecutar un ciclo manual con solicitud ficticia, verificar estado, efecto único y bitácora, y repetir la solicitud con la misma clave de idempotencia.
 - **Riesgo pendiente:** la reconciliación de un lease expirado puede interpretar la ausencia de un archivo dentro del destino como ausencia de efecto aunque exista un archivo creado en raíz antes de fallar su traslado. Añadir prueba de ese caso antes de activar disparadores.
 - **Instrucciones:** actualizar este archivo antes y después de cada operación relevante. Registrar IDs, revisión Git, resultado esperado y resultado observado. Ante respuesta incierta, verificar el efecto por ID antes de reintentar. Escalar únicamente permisos puntuales de sandbox, incluida la autorización de Google para la primera ejecución si la solicita. Mantener producción fuera de la prueba.
@@ -297,7 +297,7 @@ Base 6c109df. Antes de escribir en Google, se cotejarán cuenta, permisos, ubica
 - **Última tarea completada:** inventario institucional y publicación privada de cuatro archivos técnicos, con permisos y exactitud comprobados.
 - **Estado del ensayo:** PASS. Claude ejecutó una vez a las 12:28 y Apps Script ejecutó por tiempo a las 12:32:30 del 9 de diciembre (hora de Ciudad de México). AAOS-CLAUDE-02 está DONE; 0 activadores del proyecto.
 - **Bloqueo:** falta prueba real de recuperación desde ambos Projects. El permiso del sandbox sigue siendo individual; no se ampliaron accesos. Career Agent productivo requiere autorización aparte.
-- **Siguiente acción exacta:** finalizar el inicio de sesión oficial de OpenAI en la consola de AAOS y arrancar con la opción 1. Verificar salud, vincular Companion y comprobar la llamada a aaos_graph_route antes de cerrar.
+- **Siguiente acción exacta:** Chief of Staff usa PROJECTS_Y_PRUEBAS_MEMORIA.md para configurar los dos Projects privados y cotejar las ocho respuestas, los archivos recuperados, la versión y el método de acceso.
 - **Pruebas:** 24 locales del repositorio y simulación del temporizador (instalación única, bloqueo de llamada manual, vencimiento y eliminación en DONE). En Google, EX-cacf6284 SUCCESS/VERIFIED, EX-7ec70a6b rechazo por destino y EX-6f085bf6 duplicado. El contender salió en aproximadamente diez segundos con el bloqueo aún retenido y el heartbeat sin cambios.
 - **Cierre:** cotejar los historiales programados de ambos proveedores, INGESTED, COMPLETED, SUCCESS/VERIFIED, un solo efecto y DONE. Verificar que el temporizador desaparezca al terminar o al primer tick posterior al vencimiento, y que Claude no tenga ejecuciones futuras. Si es necesario, retirar solo el temporizador de la prueba. Producción fuera del alcance.
 
