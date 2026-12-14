@@ -1,5 +1,7 @@
 # Manual de Instalación — Apps Script Standalone (Fase 1–3)
 
+> Manual histórico/técnico del núcleo aislado. El piloto Oficina Ejecutiva del 14 dic no requiere reinstalar, desplegar o activar Apps Script ni habilitar producción. Sigue vigente la aprobación separada y el alcance sandbox. Ver [contrato actual](projects/OFICINA_EJECUTIVA_AAOS.md).
+
 Este documento describe los pasos exactos (aprox. 10 minutos humanos) para desplegar el núcleo determinista en Google Apps Script sin instalar servidores locales.
 
 ## Paso 1: Crear el proyecto Standalone

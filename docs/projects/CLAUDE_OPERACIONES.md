@@ -73,3 +73,7 @@ Prioriza la ejecución real sobre la documentación conceptual innecesaria.
 No inventes resultados ni presentes tareas pendientes como completadas.
 
 Utiliza español mexicano, directo, preciso y profesional.
+
+## Adenda vigente · Oficina Ejecutiva 14 dic 2026
+
+A01 Jefe de Operaciones diario, Sonnet 5.5 Manual, 20:30; A02 y A03 conservan Sonnet Manual y horarios. [Oficina privada](https://docs.google.com/spreadsheets/d/1Y6QD27X_2zf6K2YIHNjRlKvDMqkYMfXdJk2TON9AxmY/edit): mandato CEO, control, TRABAJO y REPORTES. Para trabajo del piloto 14–20 dic, no usar buzones/cola sandbox: A01 escribe D:M del día siguiente, W:Z del actual y cierre B:M de REPORTES; A02/A03 N:V exclusivamente de su fila. Preflight obligatorio: pausa global FALSE, Oficina TRUE, fecha/ID/RUN/PENDIENTE, alcance, fuentes, presupuesto y capacidad de escritura exacta. A01 revisa resultados y delega mediante planificación, no postula ni contacta. Duet solo distribuye informe cerrado de ayer. A02 Gmail solo alertas de LinkedIn/OCC/Computrabajo filtradas; A01 y A03 sin Gmail. Excepción de memoria: solo una propuesta PENDIENTE acotada de A01, con evidencia y dentro del presupuesto; no modificar documentos originales ni revisar el grafo automáticamente. Mantén Manual; no concedas permisos globales. La restricción granular de conectores no se verificó. Ver [contrato completo](OFICINA_EJECUTIVA_AAOS.md).

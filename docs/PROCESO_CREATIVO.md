@@ -100,3 +100,9 @@ Alexander pidió terminar el producto con una directiva explícita de cierre. Re
 ## Historial de commits
 
 Las 34 revisiones previas a este documento (`git log --reverse`) documentan el avance minuto a minuto, desde «Recover Alexander Agent OS v3 sandbox implementation» (9 dic, 10:41) hasta «Close AAOS V1.0» (10 dic, 20:53).
+
+## Epílogo · 14 de diciembre de 2026: de infraestructura a oficina
+
+El titular comprobó que la reducción de infraestructura no bastaba: necesitaba un jefe que dirigiera, planificara, asignara recursos, revisara y consolidara resultados útiles. Se congeló OpenClaw y su autoarranque conservando archivos. Una auditoría de resultados previos mostró cuatro candidatas de carrera sin validación completa y ninguna oportunidad comercial vigente acreditada. Se creó y verificó una única Oficina Ejecutiva privada, reutilizando las rutinas existentes. A01 diario en Sonnet Manual coordina la asignación por complejidad; los agentes registran evidencia en filas propias; Duet distribuye el reporte del jefe, no vuelve a investigar. A través de una prueba manual A01 escribió un recibo y se verificó por lectura independiente. Pendiente demostrar ciclo completo, no prometer utilidad sin evidencia.
+
+La memoria evolutiva se incorporó al cierre del jefe como propuestas PENDIENTE con aprobación y QA, no actualización indiscriminada. La nueva oficina es una excepción expresamente autorizada al principio de evitar estructuras paralelas: separa estado operativo del piloto de memoria y sandbox sin duplicar los originales. Esta decisión se documenta en [contrato de Oficina](projects/OFICINA_EJECUTIVA_AAOS.md) y ADR-007–012. El objetivo sigue siendo trabajo útil para estudiar, crear y decidir.

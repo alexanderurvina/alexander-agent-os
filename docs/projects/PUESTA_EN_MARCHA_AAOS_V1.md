@@ -1,5 +1,8 @@
 # AAOS V1.0 · puesta en marcha programada para aprobación
 
+> **Archivo histórico (9–10 dic 2026).** Esta propuesta/ensayo describe el arranque anterior; no es autorización para reactivar horarios, escribir en producción o modificar los actuales. Desde el 14 dic rige la [Oficina Ejecutiva](OFICINA_EJECUTIVA_AAOS.md) y el [checkpoint vigente](../../CHECKPOINT_IMPLEMENTACION.md). A01 está activo como jefe diario, A04 en ChatGPT y OpenClaw congelado.
+
+
 ## Estado
 
 A01, A02 y A03 están configurados en Claude Operaciones. A04 y QA están configurados en ChatGPT Dirección y Creación. A05 está configurado por AGENTS.md en Codex para trabajo bajo demanda. Las instrucciones de ambos Projects se guardaron y cotejaron. La memoria AAOS-CTX 2026-12-10.1 se recupera mediante Composio en el alcance ya demostrado. Colas, bitácora, buzones, controles y dispatcher permanecen en su ámbito de sandbox. Ningún horario de la tabla se activó.

@@ -2,6 +2,34 @@
 
 ## Estado vigente
 
+- **Corte:** 14 de diciembre de 2026 · CDMX · antes del primer cierre de 20:30. **V1.0 en piloto Oficina Ejecutiva 14–20 dic**. No se inició V2 ni nuevos servicios. La configuración se guardó; no confundirla con ejecución completa.
+- **Fuente operativa del piloto:** [Oficina Ejecutiva](https://docs.google.com/spreadsheets/d/1Y6QD27X_2zf6K2YIHNjRlKvDMqkYMfXdJk2TON9AxmY/edit), privada solo propietario. Pestañas CEO (mandato B25:B30, vista del último cierre, memoria A33:B39), CONTROL, TRABAJO (21 filas fijas) y REPORTES (7 fechas). OFFICE_ENABLED TRUE comprobado. Contrato detallado: [OFICINA_EJECUTIVA_AAOS](docs/projects/OFICINA_EJECUTIVA_AAOS.md).
+- **R01 · Interfaz anterior CONGELADA.** Tarea de Windows «AAOS OpenClaw Gateway» deshabilitada, no eliminada; tras parada `127.0.0.1:18789/readyz` rechazó conexión (antes ready:true). Runtime, estado y lanzador presentes; SHA-256 del lanzador antes/después coincide: `0CBB36200AE270D8514FB92D1DA7F96DA9825498F01F4663B553F7568343D5C1`. No reactivar, reinstalar ni eliminar. Arranque en frío anterior ya no es un criterio de este piloto.
+- **R02 · Memoria contextual consultable:** [índice privado](https://docs.google.com/spreadsheets/d/1s51m2VIiFyC7GxMDmm6KkAjgSoGKIeLsxpX9_hlTErA/edit) revisión `2026-12-10.1`, vigente SI; 59 entidades, 64 afirmaciones, 128 filas relacionales, 1 contradicción, 12 reglas de capacidades. Extracto Google Doc ID 1PTsnvDyEAoVv53u6oe4k9-YMnckxehP4tw7qkWb7Mns. Graphify técnico local separado, sin reconstrucción/publicación por cambios de documentación. El grafo no sustituye los originales ni autoriza escrituras.
+- **R03 · Delegación de Oficina CONFIGURADA.** A01 asigna mediante TRABAJO D:M; A02–A04 ejecutan solo su fila RUN, N=PENDIENTE y controles. Escriben N:V, A01 W:Z, plan siguiente D:M y cierre REPORTES B:M. El dispatcher, buzones y COLA_TAREAS mantienen ámbito sandbox. No usar para producción. No hay nueva cola productiva genérica.
+- **R04/R05 · Agentes:** A01 Jefe de Operaciones diario 20:30 CDMX, Sonnet 5.5, Manual, activo (trig_01A7Fc9cQK6egUL8GdWcdLrz). Revisión semanal antigua pausada (trig_01U8wZBmnweDVZBBp229yXYS). A02 Sonnet 5.5 Manual L–V 06:53 (trig_01EWPBiYm3mLZxTsrQ7szY7v); A03 Sonnet 5.5 Manual L/Mi/V 09:52 (trig_01SZcwWcoYGbdz1kMFArTYWJ); A04 ChatGPT L–V 18:00 cinco ejecuciones. Sus instrucciones se actualizaron y verificaron. A05 Claude Code bajo demanda, Codex de respaldo; QA independiente ChatGPT/Codex bajo demanda. No crear otros horarios. La evaluación de cierre del 20 dic corresponde a A01; no ejecutar nuevos trabajos luego del 20.
+- **R06 · Memoria evolutiva configurada:** A01, dentro de su cierre y presupuesto, máximo una afirmación durable con evidencia original, deduplicada, Propuestas!A1:M20 lectura y solo una fila libre A:M con estado PENDIENTE. Manifiesto, Entidades, Relaciones, Contradicciones y Drive originales sin modificaciones automáticas. A05 reconstruye/publica revisión solo tras aprobación humana y QA; no anticipar revisión. Contrato activo, primera ejecución de memoria pendiente. Propuestas filas 2–20 vacías al verificar.
+- **R07 · Controles:** [CONTROL_AAOS!B2](https://docs.google.com/spreadsheets/d/1vOjfTPblpuYQ55PseuQ_n1Qusq03EHvno_1XUOmtn1M/edit) FALSE al corte, Oficina CONTROL!B2 TRUE. Antes de ejecutar verificar ambos controles, fechas, identidad, RUN, idempotencia, presupuesto, alcance. No efectuar otras escrituras, publicaciones, postulaciones, contactos, compras o cambios de permisos. Detectado modo «Omitir aprobaciones» en editor A01, restaurado a Manual con autorización del titular y verificado estado guardado. Riesgo residual: conectores por tarea no se pudieron acotar técnicamente; las instrucciones no son ACL; permisos manuales pueden requerir aprobación puntual. Gmail A02 solo alertas laborales de LinkedIn/OCC/Computrabajo, remitente oficial + asunto + ventana reciente antes de leer, máximo 10 metadatos; nunca otros mensajes.
+- **R08 · Experiencia:** CEO puede cambiar mandato B25:B30 en Oficina; Duet única rutina resumen 08:41, lee exclusivamente informe CERRADO de ayer después de ambos controles. Pausadas Seguimiento y Resumen matutino; Duet tiene instrucción de entregar cierre del 20 el día 21 y pausarse. El historial de conversaciones de cada proveedor puede subsistir.
+- **Presupuesto:** niveles 0 (sin modelo), 1 (Haiku/ligero, objetivo 2k tokens/3 operaciones), 2 (Sonnet/ChatGPT, 6k/8), 3 (Opus/avanzado, 12k/12; escalamiento). A04 4 llamadas; A01 memoria incluida en 8. No hay enforcement duro de tokens del proveedor; NO MEDIDO si no hay dato. Una ejecución sustantiva y una corrección por día, sin créditos API pagados.
+- **Evidencia real:** [Precheck A01](https://claude.ai/chat/6e3c239c-2d7d-8d57-8093-5ae649bde86e) 14 dic 14:41; recibió lectura/escritura y dejó recibo en REPORTES!M2 a las 14:42. El agente declaró cuatro llamadas y lanzó escritura/relectura en paralelo; ChatGPT releyó de forma independiente después y confirmó el recibo. B2 permanece PENDIENTE. No es primer cierre ni QA de negocio. Línea base de ejecuciones previas: A02 4 candidatas, 0 plenamente verificadas; A03 0 ofertas vigentes confirmadas. No atribuir las anteriores al contrato nuevo.
+- **Pendientes comprobables:** confirmar escritura y calidad A04 hoy 18:00; informe A01 hoy 20:30 y plan del día siguiente; Duet a las 08:41; A02/A03 según calendario, propuesta de memoria si procede, QA real y alcance técnico de conectores. Cierre piloto 20 dic; confirmar cese de informes/ejecuciones. No ampliar stack.
+- **Última intervención:** documentación alineada a nueva Oficina del 14 dic; solo documentación, ninguna alteración de Apps Script, pruebas, herramientas o configuración del Gateway. Base Git anterior 30d3883ceaaec57799f60c354c0c3ac0fd38f366. Repo local histórico de Antigravity de solo lectura para esta sesión; la revisión oficial de GitHub es la referencia tras el commit. No tratar el checkout local anterior como vigente; sincronizar de forma fast-forward y verificar antes de modificar en un futuro encargo autorizado.
+
+## Historial
+
+### 2026-12-14 · Oficina Ejecutiva y memoria evolutiva
+
+- Titular autorizó congelar OpenClaw, optimizar agentes, limitar conectores, lectura Gmail laboral acotada, briefing único y piloto de siete días. Ajustadas instrucciones/modelos/horarios; prueba filtrada por ChatGPT a los tres portales retornó cero coincidencias bajo filtros, no evidencia de inexistencia.
+- El titular deshabilitó la tarea Windows y detuvo Gateway con el script existente; se verificó visualmente el estado y la negativa de conexión, y existencia de archivos y huella del lanzador sin cambios.
+- Auditoría de ejecuciones iniciales: 4 candidatas de A02 sin validación completa; A03 no acreditó ofertas comerciales vigentes. La decisión CEO fue exigir dirección operativa y resultados utilizables.
+- El titular autorizó un único libro privado. Creado y verificados ACL (solo propietario), rangos, contratos, vista CEO y habilitación. Precheck A01 PASS de conectividad, con recibo independiente, no prueba de ejecución sin intervención.
+- A01 diario reutilizado, revisión semanal redundante pausada; Duet quedó solo como distribuidor. A02/A03/A04 escritos reconfigurados a su fila, con criterios, presupuesto y controles. Se conservó la pausa global y archivos originales.
+- Aprobado incorporar gestión de memoria al cierre existente; no nuevos horarios. Confirmado el esquema de Propuestas (13 campos) y revisión 2026-12-10.1; modo Manual restaurado con aprobación; guardado contrato, registro en CEO A33:B39. Sin aplicar propuestas ni cambiar Drive/grafo.
+- Siguiente acción exacta: observar entrega de A04 (18:00), comprobar REPORTES!A2:M2 tras A01 (20:30), evaluar los resultados y las próximas ejecuciones con no más tareas administrativas.
+
+### 2026-12-10 · Estado de cierre anterior (conservado como histórico, no vigente)
+
 - **Corte:** 10 de diciembre de 2026, 21:00, Ciudad de México. **AAOS V1.0 cerrado:** R01–R08 están OPERATIVOS. Las limitaciones se detallan abajo.
 - **Relevo técnico:** Claude (chat con puente al PC) actuó como A05 y director del cierre. Codex queda de respaldo.
 - **R01 Interfaz · OPERATIVO.** TUI y Control UI de OpenClaw sobre el Gateway 127.0.0.1:18789.
@@ -35,8 +63,6 @@
 - **COLA_TAREAS:** la fila 8 quedó vacía. Las filas 9 y 10 contienen las pruebas sintéticas R05 y R07.
 - **Pendientes de V1.1** (no bloquean): QA de AAOS-A05-0CE872F5; arranque en frío tras reinicio; panel de chat de Companion; acotar conectores por horario.
 - **Siguiente acción:** ninguna de implementación. Uso cotidiano; las mejoras se registran como V1.1.
-
-## Historial
 
 ### 2026-12-10 21:00 CDMX · Cierre V1.0 (R02, R04, R05, R07, R08)
 

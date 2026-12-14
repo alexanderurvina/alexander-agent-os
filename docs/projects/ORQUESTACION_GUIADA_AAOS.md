@@ -1,5 +1,7 @@
 # AAOS · recuperación, enrutamiento y delegación
 
+> **Vigencia 14 dic:** las instrucciones locales y COLA_TAREAS de este documento conservan los mecanismos históricos de sandbox; no son el canal habitual de trabajo productivo. OpenClaw está congelado (autoarranque deshabilitado y puerto detenido). A01 asigna via [Oficina Ejecutiva](OFICINA_EJECUTIVA_AAOS.md) en filas fijas, agentes escriben exclusivamente su resultado, A01 revisa y Duet distribuye únicamente informe cerrado. No reactivar OpenClaw ni usar COLA_TAREAS de sandbox para trabajo productivo.
+
 ## Uso local
 
 ```powershell
@@ -24,7 +26,7 @@ Protocolo en cada Project, vía Composio Google Sheets y sin cargar el índice c
 
 La publicación del índice requiere aprobación. Se crea un Sheet privado nuevo en la subcarpeta de memoria, solo con el propietario. Después se cargan los CSV en RAW y se cotejan las huellas.
 
-## Delegación (COLA_TAREAS, contrato existente)
+## Delegación histórica de sandbox (COLA_TAREAS, contrato existente)
 
 `tools/aaos_delegate.py` convierte una ruta delegable en la fila A:L de `COLA_TAREAS`. El ID es `AAOS-<agente>-<hash>` y sirve de clave idempotente. Las INSTRUCTIONS en JSON llevan agente, ruta, objetivo, criterio, herramientas, evidencia del grafo, destino y restricciones. El responsable es Claude (A01–A03), ChatGPT (A04, QA) o Codex (A05). QA queda PENDING en operaciones con aprobación. No se aceptan objetivos con envío, publicación, postulación, contacto ni pago.
 
@@ -39,3 +41,7 @@ El dispatcher de Apps Script sigue limitado al sandbox y a sus destinos permitid
 ## Actualización versionada del conocimiento
 
 `tools/aaos_knowledge.py`: `propose` o `import-csv`, que toma la pestaña Propuestas. Siguen `review --decision APROBADA|RECHAZADA` y `apply --to <rev>`, que crea una carpeta nueva y conserva la anterior. Al final, `promote <rev>`. La bitácora `propuestas/PROPUESTAS.jsonl` es de solo anexado. Detecta duplicados con alias y conflictos en la misma relación con otro objeto. El conflicto aprobado marca un caso de contradicción en ambos lados. Después de `promote`, se reexporta con `--completo` y se actualiza el Sheet con aprobación.
+
+## Memoria en el cierre de A01 · 14 dic
+
+A01 propone como máximo una afirmación durable con evidencia por día en Propuestas!A:M, estado PENDIENTE. Dedupe, revisión de vigente=SI, lecturas selectivas y conciliación de contradicción dentro de presupuesto. No escribe en originales, Manifiesto, Entidades o Relaciones. La aprobación humana y QA independiente preceden la tarea A05 que aplica la revisión y reconstruye/publica con huellas comparadas. No activar hooks, sincronización persistente ni publicación automática. Ver contrato de Oficina; primera ejecución de este flujo pendiente.

@@ -1,4 +1,6 @@
-﻿# Graphify local
+# Graphify local
+
+> Nota vigente 14 dic: este grafo técnico local es distinto de AAOS-CTX contextual. OpenClaw está congelado; las consultas locales solo bajo demanda y sin activar servicios. La Oficina Ejecutiva registra propuestas de memoria en índice privado, no dispara reconstrucción de Graphify. Cambios solo documentales no requieren reconstruir el grafo técnico. Ver [contrato operativo](projects/OFICINA_EJECUTIVA_AAOS.md).
 
 Instalación probada con Python 3.13.17, uv 0.13.13 y graphifyy 0.9.129 en Windows. Usa un directorio de herramientas dedicado fuera del repositorio. Con uv disponible, fija UV_TOOL_DIR, UV_TOOL_BIN_DIR y UV_CACHE_DIR a subdirectorios de ese directorio y ejecuta:
 

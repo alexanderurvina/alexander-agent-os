@@ -1,4 +1,7 @@
-﻿# Piloto profesional A01 y A02
+# Piloto profesional A01 y A02
+
+> **Archivo histórico (9–10 dic 2026).** Esta propuesta/ensayo describe el arranque anterior; no es autorización para reactivar horarios, escribir en producción o modificar los actuales. Desde el 14 dic rige la [Oficina Ejecutiva](OFICINA_EJECUTIVA_AAOS.md) y el [checkpoint vigente](../../CHECKPOINT_IMPLEMENTACION.md). A01 está activo como jefe diario, A04 en ChatGPT y OpenClaw congelado.
+
 
 ## Alcance
 

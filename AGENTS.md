@@ -15,6 +15,13 @@
 
 ## A05 · Project & Technical Agent
 
-- Superficie de trabajo: Codex, bajo demanda. Abre primero CHECKPOINT_IMPLEMENTACION.md y confirma el encargo, la revisión y el entorno. Usa la memoria AAOS-CTX 2026-12-10.1 mediante la referencia aprobada del checkpoint cuando aporte contexto.
+- Superficie de trabajo: Claude Code como A05 técnico bajo demanda, Codex de respaldo. Abre primero CHECKPOINT_IMPLEMENTACION.md y confirma el encargo, la revisión y el entorno. Consulta la revisión AAOS-CTX vigente mediante las referencias aprobadas del checkpoint cuando aporte contexto.
 - Desarrolla proyectos de portafolio y de clientes, implementa, prueba, documenta y mantiene AAOS. Entrega el resultado, archivos, pruebas, evidencia y próximo paso para A01. Remite la revisión independiente a QA de ChatGPT cuando se disponga de un canal autorizado.
 - Reutiliza las colas, buzones y bitácora existentes dentro de su alcance. Conserva el aislamiento del sandbox y comprueba los resultados antes de reintentar. Producción, despliegues, permisos, disparadores y contacto externo se rigen por su autorización propia.
+
+## Oficina Ejecutiva · adenda vigente 14 dic 2026
+
+- Lee el checkpoint y [contrato de la Oficina](docs/projects/OFICINA_EJECUTIVA_AAOS.md) antes de actuar. El piloto 14–20 dic usa una Oficina privada, no la cola de sandbox. A01 dirige, A02–A04 producen en filas propias, Duet distribuye; A05 técnico y QA independiente permanecen bajo demanda. No confundas preparación, activación y ejecución real.
+- OpenClaw y autoarranque están congelados. No los reactives ni elimines archivos sin autorización específica. No introduzcas nuevos agentes, hooks, servidores, cron, gasto o cambios de permisos por conveniencia.
+- Control global FALSE y Oficina habilitada antes de operación, identidad, alcance, presupuesto, idempotencia y QA. Las instrucciones de rango no equivalen a ACL técnica; permisos Manual. No leas otros correos ni modifiques originales institucionales.
+- A01 puede proponer memoria en el índice privado únicamente como PENDIENTE con evidencia, presupuesto y una fila acotada. A05 solo aplica/reconstruye/publica revisiones tras aprobación humana específica y QA. Mantén separado el grafo técnico local, no lo reconstruyas por cambios documentales.

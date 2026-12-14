@@ -1,5 +1,15 @@
 # Manual de Recuperación y Contingencias — Alexander Agent OS v3.0
 
+## Oficina Ejecutiva · contingencias vigentes desde el 14 dic 2026
+
+- Para nuevas actuaciones de los agentes, pausa global `CONTROL_AAOS!B2 = TRUE` en el libro de control existente [aquí](https://docs.google.com/spreadsheets/d/1vOjfTPblpuYQ55PseuQ_n1Qusq03EHvno_1XUOmtn1M/edit); adicionalmente, pausa Oficina `CONTROL!B2 = FALSE` [aquí](https://docs.google.com/spreadsheets/d/1Y6QD27X_2zf6K2YIHNjRlKvDMqkYMfXdJk2TON9AxmY/edit). Los agentes chequean ambos antes de actuar; no son un interruptor de procesos ya en vuelo.
+- Para detener una rutina individual, desactivarla en su plataforma, no eliminarla. Ante una escritura incierta en TRABAJO/REPORTES o Propuestas, inspeccionar el rango exacto y reconciliar; no reintentar ciegamente. Si falta permiso, no ampliar OAuth.
+- OpenClaw está congelado: tarea Windows «AAOS OpenClaw Gateway» deshabilitada y Gateway detenido. Conservar runtime, lanzador y archivos. No usar el menú de arranque ni reactivar la tarea sin autorización específica.
+- La caída de un proveedor deja filas pendientes/bloqueadas; no transferir a otro proveedor, no cambiar modelo ni presupuesto sin decisión del CEO y permisos. Duet solo lee informe CERRADO; si no existe, «Informe de A01 no disponible».
+- Los controles Apps Script descritos abajo corresponden al núcleo aislado; cambiar ScriptProperties no sustituye los dos controles de Oficina ni autoriza producción. Ver [contrato vigente](projects/OFICINA_EJECUTIVA_AAOS.md).
+
+## Procedimientos históricos de Apps Script, sandbox y recuperación
+
 ## 1. Activación de emergencia (Kill-Switch, T20)
 - **Desde navegador:** Abrir la URL del Web App `Only myself` con `?action=PAUSE_SYSTEM`.
 - **Desde editor Apps Script:** Cambiar `SYSTEM_PAUSED = TRUE` en `ScriptProperties` (efecto inmediato en < 100 ms al inicio del siguiente ciclo).
